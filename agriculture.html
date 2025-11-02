@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produktivitas - Dashboard Rawa Sebakung</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <style>
+        /* Page-specific styling */
+        body {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 50%, #f0f1f3 100%);
+            min-height: 100vh;
+        }
+        
+        .main-content {
+            padding: 0.25rem 0 0 0 !important;
+            margin-bottom: 0 !important;
+        }
+        
+        .container {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 0.3rem !important;
+        }
+        
+        .dashboard-card {
+            margin-bottom: 0.4rem !important;
+        }
+        
+        /* Metrics overview styling - sama dengan index */
+        .metrics-overview {
+            margin-bottom: 0.5rem !important;
+        }
+        
+        .metric-card {
+            min-height: 50px !important;
+            padding: 0.4rem 0.6rem !important;
+        }
+        
+        .metric-icon {
+            width: 35px !important;
+            height: 35px !important;
+            font-size: 0.9rem !important;
+        }
+        
+        .metric-value {
+            font-size: 1.1rem !important;
+        }
+        
+        .metric-content h3 {
+            font-size: 0.65rem !important;
+            margin-bottom: 0.15rem !important;
+        }
+        
+        .metric-trend {
+            font-size: 0.6rem !important;
+            margin-top: 0.1rem !important;
+        }
+        
+        /* Overview cards styling */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .overview-card {
+            padding: 0.4rem 0.6rem !important;
+            min-height: 50px;
+        }
+        
+        .overview-card .card-icon {
+            width: 35px;
+            height: 35px;
+            font-size: 0.9rem;
+        }
+        
+        .overview-card h3 {
+            font-size: 0.65rem !important;
+        }
+        
+        .overview-card .metric-value {
+            font-size: 1.1rem !important;
+        }
+        
+        /* Ensure footer is tight to content */
+        .footer {
+            margin-top: 0 !important;
+            padding-top: 0.5rem !important;
+        }
+        
+        /* Sharp corners for all components */
+        .dashboard-card,
+        .overview-card,
+        .agriculture-card,
+        .btn,
+        input,
+        select,
+        .badge,
+        .status-badge {
+            border-radius: 2px !important;
+        }
+        
+        /* Page header styling */
+        .page-header {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 1.75rem;
+            color: #1e3a8a;
+            margin: 0 0 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .page-status {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 2px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+        
+        .status-badge.success {
+            background: rgba(34, 197, 94, 0.2);
+            color: #16a34a;
+        }
+        
+        /* Overview grid */
+        .agriculture-overview {
+            margin-bottom: 0.75rem;
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .overview-card {
+            background: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .overview-card.primary {
+            border-left: 3px solid #1e3a8a;
+        }
+        
+        .overview-card.success {
+            border-left: 3px solid #16a34a;
+        }
+        
+        .overview-card.warning {
+            border-left: 3px solid #f59e0b;
+        }
+        
+        .overview-card.info {
+            border-left: 3px solid #0ea5e9;
+        }
+        
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        
+        .overview-card.primary .card-icon {
+            background: rgba(30, 58, 138, 0.1);
+            color: #1e3a8a;
+        }
+        
+        .overview-card.success .card-icon {
+            background: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+        }
+        
+        .overview-card.warning .card-icon {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+        
+        .overview-card.info .card-icon {
+            background: rgba(14, 165, 233, 0.1);
+            color: #0ea5e9;
+        }
+        
+        .card-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .card-content h3 {
+            font-size: 0.65rem;
+            color: #6b7280;
+            margin: 0 0 0.15rem 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        
+        .metric-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 0;
+            line-height: 1;
+        }
+        
+        .metric-value .unit {
+            font-size: 0.7rem;
+            color: #6b7280;
+            font-weight: 400;
+        }
+        
+        .metric-breakdown {
+            display: none;
+        }
+        
+        .breakdown-item {
+            font-size: 0.65rem;
+            color: #6b7280;
+            line-height: 1.2;
+        }
+        
+        /* Dashboard card styling */
+        .dashboard-card {
+            background: white;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h2 {
+            font-size: 1.25rem;
+            color: #1e3a8a;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        /* Button styling */
+        .btn-icon {
+            background: transparent;
+            border: 1px solid #e5e7eb;
+            padding: 0.5rem;
+            cursor: pointer;
+            border-radius: 2px;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+        
+        .btn-icon:hover {
+            background: #f9fafb;
+            color: #1e3a8a;
+        }
+        
+        /* NDVI Monitoring Styles */
+        .ndvi-main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 1.5rem 1.5rem;
+            row-gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        .ndvi-left-section {
+            grid-row: span 2;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .ndvi-center-section,
+        .ndvi-right-section {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .ndvi-map-container {
+            position: relative;
+            height: 100%;
+        }
+        
+        .ndvi-map {
+            width: 100%;
+            height: 100%;
+            min-height: 510px;
+            max-height: 570px;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        /* Override Leaflet default styles */
+        #ndviMap .leaflet-container {
+            border-radius: 2px;
+        }
+        
+        #ndviMap .leaflet-popup-content-wrapper {
+            border-radius: 2px;
+        }
+        
+        #ndviMap .leaflet-popup-content {
+            margin: 8px 12px;
+            font-size: 0.875rem;
+        }
+        
+        #ndviMap .leaflet-popup-content h4 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+            color: #1e3a8a;
+        }
+        
+        #ndviMap .leaflet-popup-content p {
+            margin: 0.25rem 0;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        #ndviMap .leaflet-popup-content .ndvi-value {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #1e3a8a;
+            margin: 0.5rem 0;
+        }
+        
+
+        
+        /* NDVI Trend Chart */
+        .ndvi-trend-chart {
+            background: #f9fafb;
+            padding: 0.75rem;
+            border-radius: 2px;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .ndvi-trend-chart h3 {
+            font-size: 0.875rem;
+            color: #1e3a8a;
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+        }
+        
+        .ndvi-trend-chart-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+        }
+        
+        .ndvi-trend-chart canvas {
+            max-height: 200px !important;
+            height: 200px !important;
+        }
+        
+        #ndviTrendChart {
+            width: 100% !important;
+            max-height: 200px !important;
+            height: 200px !important;
+        }
+        
+        /* Weather Impact Section */
+        .weather-impact-section {
+            background: #f9fafb;
+            padding: 0.75rem;
+            border-radius: 2px;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .weather-impact-section h3 {
+            font-size: 0.875rem;
+            color: #1e3a8a;
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+        }
+        
+        .weather-impact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .impact-chart-small {
+            flex-shrink: 0;
+        }
+        
+        .impact-chart-small canvas {
+            max-height: 150px !important;
+            height: 150px !important;
+            width: 100% !important;
+        }
+        
+        .impact-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.4rem;
+        }
+        
+        .impact-item {
+            background: white;
+            padding: 0.4rem 0.5rem;
+            border-radius: 2px;
+            border-left: 3px solid #e5e7eb;
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+        }
+        
+        .impact-item.positive {
+            border-left-color: #16a34a;
+        }
+        
+        .impact-item.negative {
+            border-left-color: #dc2626;
+        }
+        
+        .impact-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+            font-size: 0.75rem;
+        }
+        
+        .impact-item.positive .impact-icon {
+            background: rgba(22, 163, 74, 0.1);
+            color: #16a34a;
+        }
+        
+        .impact-item.negative .impact-icon {
+            background: rgba(220, 38, 38, 0.1);
+            color: #dc2626;
+        }
+        
+        .impact-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .impact-content h4 {
+            font-size: 0.7rem;
+            color: #1e3a8a;
+            margin: 0 0 0.1rem 0;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .impact-content p {
+            font-size: 0.6rem;
+            color: #6b7280;
+            margin: 0 0 0.1rem 0;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .impact-value {
+            font-size: 0.65rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        
+        .impact-item.positive .impact-value {
+            color: #16a34a;
+        }
+        
+        .impact-item.negative .impact-value {
+            color: #dc2626;
+        }
+        
+        /* Ensure all canvas elements have proper sizing */
+        canvas {
+            max-height: 400px;
+        }
+        
+        /* Table container to prevent overflow issues */
+        .table-container {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .ndvi-main-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            
+            .ndvi-left-section {
+                grid-row: auto;
+            }
+            
+            .ndvi-map {
+                min-height: 450px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .overview-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .metric-value {
+                font-size: 1.25rem;
+            }
+            
+            .ndvi-main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ndvi-left-section {
+                grid-row: auto;
+            }
+            
+            .ndvi-map {
+                min-height: 400px;
+            }
+            
+            .ndvi-map {
+                height: 300px;
+            }
+            
+            .ndvi-trend-chart canvas,
+            #ndviTrendChart {
+                max-height: 250px !important;
+                height: 250px !important;
+            }
+            
+            .impact-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.25rem;
+            }
+            
+            .metric-value {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-water"></i>
+                    <h1>Sistem Monitoring Rawa Sebakung</h1>
+                </div>
+                <div class="status-section">
+                    <div class="connection-status online">
+                        <i class="fas fa-circle"></i>
+                        <span>Online</span>
+                    </div>
+                    <div class="last-update">
+                        <span id="lastUpdate">Last Update: 10:06:31</span>
+                    </div>
+                    <div class="user-info">
+                        <i class="fas fa-user"></i>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="infrastructure.html" class="nav-link">
+                        <i class="fas fa-tools"></i>
+                        <span>Infrastruktur</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="agriculture.html" class="nav-link">
+                        <i class="fas fa-seedling"></i>
+                        <span>Produktivitas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="calendar.html" class="nav-link">
+                        <i class="fas fa-calendar"></i>
+                        <span>Kalender</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Laporan</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div id="agriculture-content"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2025 Sistem Monitoring Rawa Sebakung. All rights reserved.</p>
+                </div>
+                <div class="footer-right">
+                    <div class="performance-indicators">
+                        <span class="indicator"><i class="fas fa-chart-line"></i> 6 Efisiensi Investasi</span>
+                        <span class="indicator"><i class="fas fa-handshake"></i> 0 Pengentasan Kemiskinan</span>
+                        <span class="indicator"><i class="fas fa-trending-up"></i> 8 Pertumbuhan Ekonomi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Area Data Scripts -->
+    <script src="data/GunungIntan_0.js"></script>
+    <script src="data/GunungMakmur_1.js"></script>
+    <script src="data/GunungMulia_2.js"></script>
+    <script src="data/Maruat_3.js"></script>
+    <script src="data/Petiku_4.js"></script>
+    <script src="data/RawaMulia_5.js"></script>
+    <script src="data/SebakungJaya_6.js"></script>
+    <script src="data/SebakungKampung_7.js"></script>
+    <script src="data/SebakungMakmur_8.js"></script>
+    <script src="data/Sebakungtaka_9.js"></script>
+    <script src="data/SriRaharja_10.js"></script>
+    <script src="data/SumberSari_11.js"></script>
+    
+    <!-- Extended Area Data Scripts - Kelompok Tani -->
+    <script src="data/DewiSri_24.js"></script>
+    <script src="data/Gentongtirto_25.js"></script>
+    <script src="data/IhsanMandiri_26.js"></script>
+    <script src="data/JayaSentosa_27.js"></script>
+    <script src="data/KaryaTani_28.js"></script>
+    <script src="data/MakmurLestari_29.js"></script>
+    <script src="data/MakmurSentosa_30.js"></script>
+    <script src="data/MaruatSejahtera_31.js"></script>
+    <script src="data/SidoMakmur_32.js"></script>
+    <script src="data/SumberMakmur_33.js"></script>
+    <script src="data/SumberRejenki_34.js"></script>
+    <script src="data/SumberToyo_35.js"></script>
+    <script src="data/TelakeMakmur_36.js"></script>
+    <script src="data/TirtaMulya_37.js"></script>
+    <script src="data/TirtaRaharja_38.js"></script>
+    <script src="data/TirtoKencono_39.js"></script>
+    <script src="data/Tirtolestari_40.js"></script>
+    <script src="data/TirtoMulyoGM_41.js"></script>
+    <script src="data/TirtoMulyoSJ_42.js"></script>
+    <script src="data/TirtoSari_43.js"></script>
+    <script src="data/WonoTirto_44.js"></script>
+    
+    <!-- Additional Area Data Scripts -->
+    <script src="data/GIntan_45.js"></script>
+    <script src="data/Gmakmur_46.js"></script>
+    <script src="data/GMulia_47.js"></script>
+    <script src="data/Maruat_48.js"></script>
+    <script src="data/Petiku_49.js"></script>
+    <script src="data/Sebakung1_50.js"></script>
+    <script src="data/Sebakung2_51.js"></script>
+    <script src="data/Sebakung3_52.js"></script>
+    <script src="data/Sebakung4_53.js"></script>
+    <script src="data/Sebakung5_54.js"></script>
+    <script src="data/SebakungJaya_55.js"></script>
+    <script src="data/SebakungKampung_56.js"></script>
+    
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/multi-maps.js"></script>
+    <script src="assets/js/agriculture.js"></script>
+    <script>
+        // Update last update time
+        function updateLastUpdate() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('id-ID');
+            document.getElementById('lastUpdate').textContent = `Last Update: ${timeString}`;
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateLastUpdate();
+            setInterval(updateLastUpdate, 1000);
+            
+            // Load agriculture content
+            console.log('Agriculture page loading...');
+            if (typeof AgriculturePageContent !== 'undefined') {
+                const contentElement = document.getElementById('agriculture-content');
+                if (contentElement) {
+                    contentElement.innerHTML = AgriculturePageContent.getHTML();
+                    console.log('Agriculture content loaded successfully');
+                    
+                    // Initialize agriculture features after HTML is rendered
+                    setTimeout(() => {
+                        if (typeof AgriculturePageContent.init === 'function') {
+                            AgriculturePageContent.init();
+                        }
+                    }, 100);
+                } else {
+                    console.error('Agriculture content element not found');
+                }
+            } else {
+                console.error('AgriculturePageContent not defined');
+            }
+        });
+    </script>
+</body>
+</html>

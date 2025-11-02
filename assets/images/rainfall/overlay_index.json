@@ -1,0 +1,104 @@
+{
+  "bounds": {
+    "north": -1.49419,
+    "south": -1.62405,
+    "east": 116.51939,
+    "west": 116.30558
+  },
+  "generated_files": [
+    {
+      "offset": -5,
+      "date": "2025-10-28",
+      "filename": "rainfall_day_-05_2025-10-28.png"
+    },
+    {
+      "offset": -4,
+      "date": "2025-10-29",
+      "filename": "rainfall_day_-04_2025-10-29.png"
+    },
+    {
+      "offset": -3,
+      "date": "2025-10-30",
+      "filename": "rainfall_day_-03_2025-10-30.png"
+    },
+    {
+      "offset": -2,
+      "date": "2025-10-31",
+      "filename": "rainfall_day_-02_2025-10-31.png"
+    },
+    {
+      "offset": -1,
+      "date": "2025-11-01",
+      "filename": "rainfall_day_-01_2025-11-01.png"
+    },
+    {
+      "offset": 0,
+      "date": "2025-11-02",
+      "filename": "rainfall_day_+00_2025-11-02.png"
+    },
+    {
+      "offset": 1,
+      "date": "2025-11-03",
+      "filename": "rainfall_day_+01_2025-11-03.png"
+    },
+    {
+      "offset": 2,
+      "date": "2025-11-04",
+      "filename": "rainfall_day_+02_2025-11-04.png"
+    },
+    {
+      "offset": 3,
+      "date": "2025-11-05",
+      "filename": "rainfall_day_+03_2025-11-05.png"
+    },
+    {
+      "offset": 4,
+      "date": "2025-11-06",
+      "filename": "rainfall_day_+04_2025-11-06.png"
+    },
+    {
+      "offset": 5,
+      "date": "2025-11-07",
+      "filename": "rainfall_day_+05_2025-11-07.png"
+    }
+  ],
+  "stations": [
+    {
+      "id": "PCH-01",
+      "name": "Gunung Intan",
+      "lat": -1.51419,
+      "lng": 116.41218
+    },
+    {
+      "id": "PCH-02",
+      "name": "Maruat",
+      "lat": -1.52216,
+      "lng": 116.49939
+    },
+    {
+      "id": "PCH-03",
+      "name": "Dewi Sri",
+      "lat": -1.60405,
+      "lng": 116.39077
+    },
+    {
+      "id": "PCH-04",
+      "name": "Sebakung Jaya",
+      "lat": -1.5629,
+      "lng": 116.44518
+    },
+    {
+      "id": "PCH-05",
+      "name": "Gunung Makmur",
+      "lat": -1.59715,
+      "lng": 116.49146
+    },
+    {
+      "id": "PCH-06",
+      "name": "Sebakung Tengah",
+      "lat": -1.52608,
+      "lng": 116.32558
+    }
+  ],
+  "generation_time": "2025-11-02T13:49:53.147520"
+}

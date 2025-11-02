@@ -1,0 +1,1413 @@
+/* ===========================================
+   MULTI-PAGE LAYOUT STYLES
+   =========================================== */
+
+/* Content Section Base Styles */
+.content-section {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* Page Header Styles */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-color-dark));
+    color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.page-header h1 i {
+    margin-right: 0.75rem;
+    color: var(--accent-color);
+}
+
+.page-status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.last-update {
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+
+/* Grid Layout Systems */
+.infrastructure-grid,
+.agriculture-grid,
+.calendar-grid,
+.reports-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr 320px;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.left-column,
+.center-column,
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ===========================================
+   INFRASTRUCTURE PAGE STYLES
+   =========================================== */
+
+/* Infrastructure Overview */
+.infrastructure-overview {
+    margin-bottom: 2rem;
+}
+
+.infrastructure-overview .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Performance Monitor */
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.performance-item {
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    border-left: 4px solid;
+}
+
+.performance-item.excellent {
+    background: var(--success-color-light);
+    border-left-color: var(--success-color);
+}
+
+.performance-item.good {
+    background: var(--info-color-light);
+    border-left-color: var(--info-color);
+}
+
+.performance-item.watch {
+    background: var(--warning-color-light);
+    border-left-color: var(--warning-color);
+}
+
+.performance-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.performance-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.performance-status {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+
+.performance-note {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+/* Infrastructure Table */
+.table-card {
+    overflow: visible;
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.875rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    background: var(--surface-color);
+    font-weight: 600;
+    color: var(--text-secondary);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.data-table tbody tr:hover {
+    background: var(--hover-color);
+}
+
+/* Status and Condition Badges */
+.status-badge,
+.condition-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge.operasional,
+.condition-badge.baik-sekali {
+    background: var(--success-color-light);
+    color: var(--success-color);
+}
+
+.status-badge.maintenance,
+.condition-badge.perlu-perhatian {
+    background: var(--warning-color-light);
+    color: var(--warning-color);
+}
+
+.status-badge.perlu-perhatian,
+.condition-badge.perlu-pembersihan {
+    background: var(--danger-color-light);
+    color: var(--danger-color);
+}
+
+/* Location Badges */
+.location-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    border: 1px solid transparent;
+}
+
+.location-badge.sebakung-jaya {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+    color: white;
+}
+
+.location-badge.rawa-mulia {
+    background: linear-gradient(135deg, #059669, #047857);
+    color: white;
+}
+
+.location-badge.sri-raharja {
+    background: linear-gradient(135deg, #7C3AED, #6D28D9);
+    color: white;
+}
+
+.location-badge.sumber-sari {
+    background: linear-gradient(135deg, #DC2626, #B91C1C);
+    color: white;
+}
+
+.location-badge.sebakung-makmur {
+    background: linear-gradient(135deg, #EA580C, #C2410C);
+    color: white;
+}
+
+.location-badge.petiku {
+    background: linear-gradient(135deg, #0891B2, #0E7490);
+    color: white;
+}
+
+.location-badge.maruat {
+    background: linear-gradient(135deg, #BE185D, #9D174D);
+    color: white;
+}
+
+/* Sedimentation Levels */
+.sedimentation-level.low,
+.sediment.low {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.sedimentation-level.medium,
+.sediment.medium {
+    color: var(--warning-color);
+    font-weight: 600;
+}
+
+.sedimentation-level.high,
+.sediment.high {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+/* Condition Classes */
+.condition.excellent {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.condition.good {
+    color: #059669;
+    font-weight: 600;
+}
+
+.condition.warning {
+    color: var(--warning-color);
+    font-weight: 600;
+}
+
+/* Gate Controls */
+.gate-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.gate-control-item {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface-color);
+}
+
+.gate-control-item.maintenance {
+    background: var(--warning-color-light);
+    border-color: var(--warning-color);
+}
+
+.gate-info h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.875rem;
+}
+
+.gate-info p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.gate-position,
+.maintenance-notice {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.maintenance-notice {
+    color: var(--warning-color);
+}
+
+.position-slider input[type="range"] {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* ===========================================
+   AGRICULTURE PAGE STYLES
+   =========================================== */
+
+/* Agriculture Overview */
+.agriculture-overview {
+    margin-bottom: 2rem;
+}
+
+/* NDVI Monitoring */
+.ndvi-monitoring-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+.ndvi-map-container {
+    position: relative;
+}
+
+.ndvi-map {
+    height: 300px;
+    background: var(--surface-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+}
+
+.ndvi-legend {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.ndvi-legend h4 {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.875rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.color-box {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+}
+
+.color-box.high-ndvi {
+    background: #228B22;
+}
+
+.color-box.medium-ndvi {
+    background: #32CD32;
+}
+
+.color-box.low-ndvi {
+    background: #FFD700;
+}
+
+/* NDVI Statistics */
+.ndvi-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1rem;
+    background: var(--surface-color);
+    border-radius: 8px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.stat-location,
+.stat-trend,
+.stat-percentage {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Health Monitoring */
+.health-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.health-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+.health-item.excellent {
+    background: var(--success-color-light);
+    border-left-color: var(--success-color);
+}
+
+.health-item.good {
+    background: var(--info-color-light);
+    border-left-color: var(--info-color);
+}
+
+.health-item.warning {
+    background: var(--warning-color-light);
+    border-left-color: var(--warning-color);
+}
+
+.health-icon {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.health-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.health-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.health-trend {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Water Management */
+.water-status {
+    margin-bottom: 1.5rem;
+}
+
+.water-availability {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.availability-chart {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--info-color-light);
+    border-radius: 50%;
+    min-width: 120px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--info-color);
+}
+
+.chart-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.availability-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.detail-item {
+    font-size: 0.875rem;
+}
+
+.detail-item.deficit {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+/* Irrigation Schedule */
+.irrigation-schedule h4 {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.schedule-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background: var(--surface-color);
+    border-radius: 6px;
+    font-size: 0.875rem;
+}
+
+.schedule-item.active {
+    background: var(--success-color-light);
+    border-left: 4px solid var(--success-color);
+}
+
+.schedule-item .status {
+    font-weight: 600;
+}
+
+/* NDVI Values */
+.ndvi-value.high {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.ndvi-value.medium {
+    color: var(--warning-color);
+    font-weight: 600;
+}
+
+.ndvi-value.low {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+/* Growth Stages */
+.growth-stage.vegetatif {
+    background: var(--success-color-light);
+    color: var(--success-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.growth-stage.reproduktif {
+    background: var(--warning-color-light);
+    color: var(--warning-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.growth-stage.pemasakan {
+    background: var(--info-color-light);
+    color: var(--info-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ===========================================
+   CALENDAR PAGE STYLES
+   =========================================== */
+
+/* Calendar Overview */
+.calendar-overview {
+    margin-bottom: 2rem;
+}
+
+/* Mini Calendar */
+.mini-calendar {
+    background: var(--surface-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Calendar Navigation */
+.calendar-nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-nav {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.5rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-nav:hover {
+    background: var(--hover-color);
+    border-color: var(--primary-color);
+}
+
+/* Main Calendar */
+.calendar-main {
+    min-height: 600px;
+}
+
+.calendar-container {
+    width: 100%;
+}
+
+.calendar-header {
+    margin-bottom: 1rem;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+
+.btn-nav-large {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-nav-large:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.calendar-nav h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    min-width: 200px;
+    text-align: center;
+}
+
+/* Calendar Days Header */
+.calendar-days-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--border-color);
+    margin-bottom: 1px;
+}
+
+.day-header {
+    background: var(--surface-color);
+    padding: 0.75rem;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Calendar Body */
+.calendar-body {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--border-color);
+}
+
+.calendar-day {
+    background: white;
+    min-height: 100px;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.calendar-day:hover {
+    background: var(--hover-color);
+}
+
+.calendar-day.today {
+    background: var(--primary-color-light);
+    border: 2px solid var(--primary-color);
+}
+
+.calendar-day.other-month {
+    opacity: 0.3;
+}
+
+.day-number {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.day-activities {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.activity-dot {
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 1px;
+}
+
+.activity-dot.tanam {
+    background: var(--success-color);
+}
+
+.activity-dot.pupuk {
+    background: var(--warning-color);
+}
+
+.activity-dot.hpt {
+    background: var(--danger-color);
+}
+
+.activity-dot.panen {
+    background: var(--info-color);
+}
+
+.activity-dot.irigasi {
+    background: var(--primary-color);
+}
+
+.activity-more {
+    font-size: 0.625rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 2px;
+}
+
+/* View Controls */
+.view-controls {
+    display: flex;
+    background: var(--surface-color);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+}
+
+.view-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+}
+
+.view-btn.active,
+.view-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Activity Items */
+.activity-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--surface-color);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    border-left: 4px solid;
+}
+
+.activity-item.tanam {
+    border-left-color: var(--success-color);
+}
+
+.activity-item.pupuk {
+    border-left-color: var(--warning-color);
+}
+
+.activity-item.hpt {
+    border-left-color: var(--danger-color);
+}
+
+.activity-item.panen {
+    border-left-color: var(--info-color);
+}
+
+.activity-item.irigasi {
+    border-left-color: var(--primary-color);
+}
+
+.activity-icon {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    min-width: 20px;
+}
+
+.activity-content h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.activity-content p {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.activity-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.activity-status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    min-width: 80px;
+}
+
+.activity-status.scheduled {
+    background: var(--info-color-light);
+    color: var(--info-color);
+}
+
+.activity-status.completed {
+    background: var(--success-color-light);
+    color: var(--success-color);
+}
+
+.activity-priority {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    min-width: 70px;
+}
+
+.activity-priority.urgent {
+    background: var(--danger-color-light);
+    color: var(--danger-color);
+}
+
+.activity-priority.high {
+    background: var(--warning-color-light);
+    color: var(--warning-color);
+}
+
+.activity-priority.medium {
+    background: var(--info-color-light);
+    color: var(--info-color);
+}
+
+/* Weather Forecast */
+.weather-forecast {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+}
+
+.forecast-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem;
+    background: var(--surface-color);
+    border-radius: 8px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.forecast-date {
+    margin-bottom: 0.5rem;
+}
+
+.day-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.day-number {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.forecast-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.forecast-temp {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.forecast-rain {
+    font-size: 0.75rem;
+    color: var(--info-color);
+}
+
+/* ===========================================
+   REPORTS PAGE STYLES
+   =========================================== */
+
+/* Reports Overview */
+.reports-overview {
+    margin-bottom: 2rem;
+}
+
+/* Report Generator Form */
+.report-generator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.form-select,
+.form-input {
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    background: white;
+    transition: border-color 0.2s ease;
+}
+
+.form-select:focus,
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.1);
+}
+
+.date-range-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.date-range-inputs span {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Format Options */
+.format-options {
+    display: flex;
+    gap: 1rem;
+}
+
+.format-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    text-align: center;
+}
+
+.format-option:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-color-light);
+}
+
+.format-option input[type="radio"] {
+    display: none;
+}
+
+.format-option input[type="radio"]:checked + i + span {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.format-option i {
+    font-size: 2rem;
+    color: var(--text-secondary);
+}
+
+.format-option span {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Quick Reports */
+.quick-reports {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+}
+
+.quick-report-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.quick-report-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.quick-report-btn i {
+    font-size: 1.5rem;
+}
+
+.quick-report-btn span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Analytics Dashboard */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.analytics-item {
+    background: var(--surface-color);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.chart-title {
+    text-align: center;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* KPI Dashboard */
+.kpi-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.kpi-section h3 {
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.kpi-card {
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    border-left: 4px solid;
+}
+
+.kpi-card.excellent {
+    background: var(--success-color-light);
+    border-left-color: var(--success-color);
+}
+
+.kpi-card.good {
+    background: var(--info-color-light);
+    border-left-color: var(--info-color);
+}
+
+.kpi-card.warning {
+    background: var(--warning-color-light);
+    border-left-color: var(--warning-color);
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.kpi-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.kpi-trend {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.kpi-target {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* ===========================================
+   COMMON COMPONENT STYLES
+   =========================================== */
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-action {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-secondary);
+}
+
+.btn-action:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.btn-action.view:hover {
+    background: var(--info-color);
+    border-color: var(--info-color);
+}
+
+.btn-action.edit:hover {
+    background: var(--warning-color);
+    border-color: var(--warning-color);
+}
+
+.btn-action.chart:hover {
+    background: var(--success-color);
+    border-color: var(--success-color);
+}
+
+/* Pagination */
+.table-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+}
+
+.pagination-info {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-pagination {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-primary);
+}
+
+.btn-pagination:hover:not(:disabled) {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.btn-pagination:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Filter Controls */
+.filter-controls,
+.table-controls {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.filter-select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.875rem;
+    background: white;
+    cursor: pointer;
+}
+
+/* Alert Cards */
+.alerts-card .card-header {
+    position: relative;
+}
+
+.alert-count {
+    background: var(--danger-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Download Items */
+.download-item,
+.export-history-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: var(--surface-color);
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.download-icon {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    min-width: 20px;
+}
+
+.download-content {
+    flex: 1;
+}
+
+.download-filename {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.download-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .infrastructure-grid,
+    .agriculture-grid,
+    .calendar-grid,
+    .reports-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .left-column,
+    .right-column {
+        order: 2;
+    }
+    
+    .center-column {
+        order: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .overview-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .performance-grid,
+    .kpi-grid,
+    .analytics-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .calendar-body {
+        font-size: 0.75rem;
+    }
+    
+    .calendar-day {
+        min-height: 60px;
+        padding: 0.25rem;
+    }
+    
+    .table-container {
+        font-size: 0.75rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .page-header,
+    .card-actions,
+    .action-buttons,
+    .pagination-controls,
+    .filter-controls {
+        display: none !important;
+    }
+    
+    .dashboard-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    .content-section {
+        display: block !important;
+    }
+}

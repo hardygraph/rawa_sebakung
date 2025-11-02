@@ -1,0 +1,390 @@
+{
+  "metadata": {
+    "lastUpdate": "2025-11-01T10:06:31Z",
+    "version": "1.0",
+    "source": "Rawa Sebakung Monitoring System",
+    "updateInterval": 30
+  },
+  "weather": {
+    "stations": [
+      {
+        "id": "RSK001",
+        "name": "Sebakung Central",
+        "location": {
+          "lat": -0.4485,
+          "lng": 109.3805,
+          "elevation": 12
+        },
+        "status": "online",
+        "sensors": {
+          "rainfall": {
+            "current": 15.0,
+            "unit": "mm",
+            "period": "24h",
+            "hourly": [0, 0, 2.3, 4.1, 7.2, 1.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "daily": [12.5, 8.3, 15.0, 22.1, 9.7, 5.2, 18.9]
+          },
+          "temperature": {
+            "current": 28.5,
+            "min": 24.2,
+            "max": 32.1,
+            "unit": "°C"
+          },
+          "humidity": {
+            "current": 78,
+            "unit": "%"
+          },
+          "windSpeed": {
+            "current": 12.3,
+            "direction": 225,
+            "unit": "km/h"
+          }
+        }
+      }
+    ],
+    "forecast": {
+      "today": {
+        "condition": "partly_cloudy",
+        "precipitation_probability": 60,
+        "max_temp": 32,
+        "min_temp": 24
+      },
+      "tomorrow": {
+        "condition": "rainy",
+        "precipitation_probability": 85,
+        "max_temp": 29,
+        "min_temp": 23
+      }
+    }
+  },
+  "waterManagement": {
+    "gates": [
+      {
+        "id": "WG-C3",
+        "name": "Pintu Air C3",
+        "location": {
+          "lat": -0.4485,
+          "lng": 109.3805
+        },
+        "status": "operational",
+        "gateStatus": "open",
+        "automation": "auto",
+        "sensors": {
+          "waterLevel": {
+            "upstream": 156,
+            "downstream": 142,
+            "unit": "cm",
+            "status": "very_high"
+          },
+          "gateOpening": {
+            "percentage": 71,
+            "position": "partial"
+          },
+          "flow": {
+            "inflow": 26.9,
+            "outflow": 25.0,
+            "unit": "m³/s"
+          }
+        },
+        "alerts": {
+          "level": "critical",
+          "messages": ["Water level extremely high", "Monitor closely"]
+        }
+      }
+    ],
+    "channels": {
+      "primary": [
+        {
+          "id": "PC-01",
+          "name": "Saluran Primer Utara",
+          "length": 4.2,
+          "width": 8,
+          "depth": 3,
+          "condition": "good",
+          "capacity": 85,
+          "sedimentation": 15,
+          "coordinates": [
+            [-0.4485, 109.3605],
+            [-0.4485, 109.3905]
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "id": "SC-01",
+          "name": "Saluran Sekunder A1",
+          "length": 2.1,
+          "width": 4,
+          "depth": 2,
+          "condition": "maintenance_needed",
+          "capacity": 65,
+          "sedimentation": 45,
+          "coordinates": [
+            [-0.4585, 109.3705],
+            [-0.4285, 109.3705]
+          ]
+        }
+      ]
+    }
+  },
+  "tidal": {
+    "current": {
+      "height": 2.9,
+      "status": "rising",
+      "time": "2025-11-01T10:06:31Z"
+    },
+    "prediction": [
+      {
+        "time": "00:15",
+        "type": "low",
+        "height": 0.3,
+        "date": "2025-11-01"
+      },
+      {
+        "time": "06:15",
+        "type": "high",
+        "height": 2.8,
+        "date": "2025-11-01"
+      },
+      {
+        "time": "12:45",
+        "type": "low",
+        "height": 0.4,
+        "date": "2025-11-01"
+      },
+      {
+        "time": "18:30",
+        "type": "high",
+        "height": 2.9,
+        "date": "2025-11-01"
+      },
+      {
+        "time": "23:55",
+        "type": "low",
+        "height": 0.2,
+        "date": "2025-11-01"
+      },
+      {
+        "time": "05:20",
+        "type": "high",
+        "height": 3.1,
+        "date": "2025-11-02"
+      }
+    ],
+    "hourlyHeights": [2.1, 1.8, 1.5, 1.2, 0.9, 0.6, 0.4, 0.3, 0.5, 0.8, 1.2, 1.6, 2.0, 2.3, 2.6, 2.8, 2.9, 2.8, 2.6, 2.3, 2.0, 1.6, 1.2, 0.8]
+  },
+  "agriculture": {
+    "metrics": {
+      "ndvi": {
+        "average": 0.66,
+        "trend": 5.2,
+        "zones": [
+          {
+            "id": "zone_a",
+            "name": "Zona A",
+            "bounds": [[-0.460, 109.365], [-0.445, 109.380]],
+            "ndvi": 0.75,
+            "level": "high",
+            "area": 45.2,
+            "crop": "rice"
+          },
+          {
+            "id": "zone_b",
+            "name": "Zona B",
+            "bounds": [[-0.445, 109.365], [-0.430, 109.380]],
+            "ndvi": 0.58,
+            "level": "medium",
+            "area": 38.7,
+            "crop": "rice"
+          }
+        ]
+      },
+      "plantedArea": {
+        "total": 292,
+        "unit": "hectares",
+        "trend": 12.8,
+        "breakdown": {
+          "rice": 245,
+          "vegetables": 32,
+          "other": 15
+        }
+      },
+      "productivity": {
+        "average": 5.0,
+        "unit": "ton/ha",
+        "trend": 8.7,
+        "season": "wet_season"
+      },
+      "waterEfficiency": {
+        "overall": 92,
+        "unit": "percent",
+        "trend": 15.3,
+        "zones": {
+          "high_efficiency": 65,
+          "medium_efficiency": 25,
+          "low_efficiency": 10
+        }
+      }
+    },
+    "calendar": {
+      "currentSeason": "planting",
+      "phases": [
+        {
+          "phase": "land_preparation",
+          "start": "2025-10-15",
+          "end": "2025-10-30",
+          "progress": 100,
+          "status": "completed"
+        },
+        {
+          "phase": "planting",
+          "start": "2025-11-01",
+          "end": "2025-11-15",
+          "progress": 25,
+          "status": "ongoing"
+        },
+        {
+          "phase": "growth",
+          "start": "2025-11-16",
+          "end": "2025-12-30",
+          "progress": 0,
+          "status": "scheduled"
+        },
+        {
+          "phase": "harvest",
+          "start": "2026-01-01",
+          "end": "2026-01-20",
+          "progress": 0,
+          "status": "scheduled"
+        }
+      ]
+    }
+  },
+  "alerts": {
+    "rain": [
+      {
+        "id": "rain_001",
+        "type": "heavy_rain",
+        "station": "Sebakung",
+        "value": 15.0,
+        "unit": "mm",
+        "timeAgo": 2,
+        "level": "critical",
+        "active": true
+      },
+      {
+        "id": "rain_002",
+        "type": "moderate_rain",
+        "station": "Kapuas",
+        "value": 5.4,
+        "unit": "mm",
+        "timeAgo": 5,
+        "level": "warning",
+        "active": true
+      }
+    ],
+    "tidal": [
+      {
+        "id": "tide_001",
+        "type": "extreme_high_tide",
+        "height": 3.1,
+        "time": "05:20",
+        "date": "2025-11-02",
+        "hoursAhead": 10,
+        "level": "extreme",
+        "active": true
+      },
+      {
+        "id": "tide_002",
+        "type": "high_tide",
+        "height": 2.9,
+        "time": "18:30",
+        "date": "2025-11-01",
+        "hoursAhead": 1,
+        "level": "warning",
+        "active": true
+      }
+    ],
+    "system": [
+      {
+        "id": "sys_001",
+        "type": "sensor_offline",
+        "component": "Pos Hujan Danau",
+        "since": "2025-11-01T06:00:00Z",
+        "level": "warning",
+        "active": true
+      }
+    ]
+  },
+  "infrastructure": {
+    "comparison": {
+      "2024": {
+        "channels": {
+          "primary": {
+            "length": 12.5,
+            "condition": "poor",
+            "efficiency": 45
+          },
+          "secondary": {
+            "length": 18.7,
+            "condition": "poor",
+            "efficiency": 35
+          }
+        },
+        "gates": {
+          "total": 17,
+          "operational": 14,
+          "automated": 0,
+          "efficiency": 60
+        }
+      },
+      "2025": {
+        "channels": {
+          "primary": {
+            "length": 12.5,
+            "condition": "good",
+            "efficiency": 78
+          },
+          "secondary": {
+            "length": 23.9,
+            "condition": "good",
+            "efficiency": 82
+          }
+        },
+        "gates": {
+          "total": 23,
+          "operational": 21,
+          "automated": 12,
+          "efficiency": 85
+        }
+      }
+    },
+    "investment": {
+      "total": 45000000000,
+      "allocated": {
+        "channel_rehabilitation": 60,
+        "gate_automation": 25,
+        "monitoring_system": 10,
+        "maintenance": 5
+      },
+      "roi": {
+        "productivity_increase": 18.5,
+        "water_efficiency": 22.3,
+        "operational_cost_reduction": 15.2
+      }
+    }
+  },
+  "performance": {
+    "economic_indicators": {
+      "investment_efficiency": 6,
+      "poverty_alleviation": 0,
+      "economic_growth": 8
+    },
+    "operational": {
+      "system_uptime": 98.5,
+      "data_accuracy": 97.2,
+      "response_time": 1.2,
+      "user_satisfaction": 94
+    }
+  }
+}

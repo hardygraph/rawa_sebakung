@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastruktur - Dashboard Rawa Sebakung</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Page-specific styling */
+        body {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 50%, #f0f1f3 100%);
+            min-height: 100vh;
+        }
+        
+        .main-content {
+            padding: 0.25rem 0 0 0 !important;
+            margin-bottom: 0 !important;
+        }
+        
+        .container {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 0.3rem !important;
+        }
+        
+        .dashboard-card {
+            margin-bottom: 0.4rem !important;
+        }
+        
+        /* Metrics overview styling - sama dengan index */
+        .metrics-overview {
+            margin-bottom: 0.5rem !important;
+        }
+        
+        .metric-card {
+            min-height: 50px !important;
+            padding: 0.4rem 0.6rem !important;
+        }
+        
+        .metric-icon {
+            width: 35px !important;
+            height: 35px !important;
+            font-size: 0.9rem !important;
+        }
+        
+        .metric-value {
+            font-size: 1.1rem !important;
+        }
+        
+        .metric-content h3 {
+            font-size: 0.65rem !important;
+            margin-bottom: 0.15rem !important;
+        }
+        
+        .metric-trend {
+            font-size: 0.6rem !important;
+            margin-top: 0.1rem !important;
+        }
+        
+        /* Ensure footer is tight to content */
+        .footer {
+            margin-top: 0 !important;
+            padding-top: 0.5rem !important;
+        }
+        
+        /* Sharp corners for all components */
+        .dashboard-card,
+        .overview-card,
+        .infrastructure-card,
+        .btn,
+        input,
+        select,
+        .badge,
+        .status-badge {
+            border-radius: 2px !important;
+        }
+        
+        /* Page header styling */
+        .page-header {
+            background: white;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        
+        .page-header h1 {
+            font-size: 1.25rem;
+            color: #1e3a8a;
+            margin: 0 0 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .page-status {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+        
+        .status-badge {
+            padding: 0.15rem 0.5rem;
+            border-radius: 2px;
+            font-weight: 600;
+            font-size: 0.65rem;
+        }
+        
+        .status-badge.operational {
+            background: rgba(34, 197, 94, 0.2);
+            color: #16a34a;
+        }
+        
+        /* Overview grid */
+        .infrastructure-overview {
+            margin-bottom: 0.75rem;
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .overview-card {
+            background: white;
+            padding: 0.65rem 0.75rem;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+        
+        .overview-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .overview-card.primary {
+            border-left: 2px solid #1e3a8a;
+        }
+        
+        .overview-card.success {
+            border-left: 2px solid #16a34a;
+        }
+        
+        .overview-card.warning {
+            border-left: 2px solid #f59e0b;
+        }
+        
+        .overview-card.info {
+            border-left: 2px solid #0ea5e9;
+        }
+        
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        
+        .overview-card.primary .card-icon {
+            background: rgba(30, 58, 138, 0.1);
+            color: #1e3a8a;
+        }
+        
+        .overview-card.success .card-icon {
+            background: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+        }
+        
+        .overview-card.warning .card-icon {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+        
+        .overview-card.info .card-icon {
+            background: rgba(14, 165, 233, 0.1);
+            color: #0ea5e9;
+        }
+        
+        .card-content h3 {
+            font-size: 0.65rem;
+            color: #6b7280;
+            margin: 0 0 0.2rem 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        
+        .metric-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 0.2rem;
+            line-height: 1;
+        }
+        
+        .metric-value .unit {
+            font-size: 0.7rem;
+            color: #6b7280;
+            font-weight: 400;
+        }
+        
+        .metric-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+        
+        .breakdown-item {
+            font-size: 0.625rem;
+            color: #6b7280;
+            line-height: 1.2;
+        }
+        
+        /* Dashboard card styling */
+        .dashboard-card {
+            background: white;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 0.75rem;
+        }
+        
+        .card-header {
+            padding: 0.65rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h2 {
+            font-size: 1rem;
+            color: #1e3a8a;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        
+        .card-content {
+            padding: 0.75rem 1rem;
+        }
+        
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th {
+            background: #f9fafb;
+            padding: 0.5rem 0.65rem;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.75rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        table td {
+            padding: 0.5rem 0.65rem;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+        
+        table tr:hover {
+            background: #f9fafb;
+        }
+        
+        /* Tab Navigation Styling */
+        .infra-tabs {
+            display: flex;
+            gap: 0.35rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #e5e7eb;
+            overflow-x: auto;
+        }
+        
+        .infra-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.5rem 0.85rem;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #6b7280;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .infra-tab:hover {
+            color: #1e3a8a;
+            background: rgba(30, 58, 138, 0.05);
+        }
+        
+        .infra-tab.active {
+            color: #1e3a8a;
+            border-bottom-color: #1e3a8a;
+            background: rgba(30, 58, 138, 0.1);
+        }
+        
+        .infra-tab i {
+            font-size: 0.875rem;
+        }
+        
+        .tab-count {
+            background: rgba(30, 58, 138, 0.15);
+            color: #1e3a8a;
+            padding: 0.1rem 0.4rem;
+            border-radius: 10px;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+        
+        .infra-tab.active .tab-count {
+            background: #1e3a8a;
+            color: white;
+        }
+        
+        /* Filter Controls */
+        .table-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .filter-select {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 2px;
+            font-size: 0.875rem;
+            color: #374151;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .filter-select:hover {
+            border-color: #1e3a8a;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+        
+        /* Table Status Badges */
+        .status-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        
+        .status-badge.operasional {
+            background: rgba(34, 197, 94, 0.15);
+            color: #16a34a;
+        }
+        
+        .status-badge.maintenance {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+        }
+        
+        .status-badge.perlu-perhatian {
+            background: rgba(249, 115, 22, 0.15);
+            color: #f97316;
+        }
+        
+        .status-badge.kritis {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+        
+        .condition-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .condition-badge.baik-sekali {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .condition-badge.baik {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .condition-badge.perlu-perhatian,
+        .condition-badge.perlu-pembersihan {
+            background: #fed7aa;
+            color: #9a3412;
+        }
+        
+        .condition-badge.rusak {
+            background: #fecaca;
+            color: #991b1b;
+        }
+        
+        .sedimentation-level {
+            font-weight: 600;
+        }
+        
+        .sedimentation-level.low {
+            color: #16a34a;
+        }
+        
+        .sedimentation-level.medium {
+            color: #f59e0b;
+        }
+        
+        .sedimentation-level.high {
+            color: #dc2626;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .btn-action {
+            padding: 0.35rem 0.5rem;
+            border: none;
+            border-radius: 2px;
+            background: #f3f4f6;
+            color: #6b7280;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+        
+        .btn-action:hover {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        /* Zone grouping headers */
+        .zone-header {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        }
+        
+        .zone-header-cell {
+            padding: 0.75rem 1rem !important;
+            font-weight: 700;
+            color: #1e3a8a;
+            border-top: 2px solid #1e3a8a;
+            border-bottom: 1px solid #d1d5db;
+            font-size: 0.875rem;
+        }
+        
+        .zone-header-cell i {
+            margin-right: 0.5rem;
+            color: #6b7280;
+        }
+        
+        .zone-stats {
+            margin-left: 1rem;
+            font-size: 0.75rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .zone-header:hover {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%) !important;
+        }
+        
+        .btn-pagination {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 2px;
+            background: white;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-pagination:hover:not(:disabled) {
+            background: #1e3a8a;
+            color: white;
+            border-color: #1e3a8a;
+        }
+        
+        .btn-pagination:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Button styling */
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 2px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #1e3a8a;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1e40af;
+        }
+        
+        .btn-icon {
+            background: transparent;
+            border: 1px solid #e5e7eb;
+            padding: 0.5rem;
+            cursor: pointer;
+            border-radius: 2px;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+        
+        .btn-icon:hover {
+            background: #f9fafb;
+            color: #1e3a8a;
+        }
+        
+        /* Infrastructure Analysis - Modern Design */
+        .analysis-card .card-content {
+            padding: 1rem;
+            background: linear-gradient(to bottom, #f9fafb 0%, #ffffff 100%);
+        }
+        
+        /* Impact Summary */
+        .impact-summary {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 1rem 1.25rem;
+            border-radius: 2px;
+            margin-bottom: 1rem;
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.25);
+        }
+        
+        .impact-main {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .impact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .impact-text h3 {
+            font-size: 1.35rem;
+            margin: 0 0 0.35rem 0;
+            font-weight: 700;
+        }
+        
+        .impact-text p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.85rem;
+        }
+        
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.65rem 0.75rem;
+            border-radius: 2px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.15rem;
+        }
+        
+        .stat-label {
+            font-size: 0.7rem;
+            opacity: 0.9;
+        }
+        
+        /* Comparison Cards */
+        .comparison-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .channels-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+        
+        .gates-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        
+        .infra-comparison-card {
+            background: white;
+            border-radius: 2px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .infra-comparison-card:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            transform: translateY(-3px);
+        }
+        
+        .card-icon-header {
+            padding: 0.65rem 1rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .card-icon-header.primer {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+        
+        .card-icon-header.sekunder {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        
+        .card-icon-header.tersier {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        }
+        
+        .card-icon-header.pintu {
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+        }
+        
+        .comparison-body {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 0.75rem;
+            padding: 0.85rem;
+            align-items: start;
+        }
+        
+        .year-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        
+        .year-badge {
+            text-align: center;
+            padding: 0.35rem;
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .year-badge.bad {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #dc2626;
+        }
+        
+        .year-badge.good {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #16a34a;
+        }
+        
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.35rem 0.5rem;
+            background: #f9fafb;
+            border-radius: 2px;
+            font-size: 0.7rem;
+        }
+        
+        .metric-row .label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .metric-row .value {
+            color: #1f2937;
+            font-weight: 600;
+        }
+        
+        .metric-row .value.bold {
+            font-size: 0.9rem;
+            color: #1e3a8a;
+        }
+        
+        .metric-row.highlight-bad {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        }
+        
+        .metric-row.highlight-bad .value {
+            color: #dc2626;
+            font-weight: 700;
+        }
+        
+        .metric-row.highlight-good {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        }
+        
+        .metric-row.highlight-good .value {
+            color: #16a34a;
+            font-weight: 700;
+        }
+        
+        .divider-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e3a8a;
+            font-size: 1.5rem;
+            padding-top: 1.75rem;
+        }
+        
+        .improvement-footer {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            padding: 0.5rem 1rem;
+            color: #1e40af;
+            font-weight: 600;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        
+        .improvement-footer i {
+            color: #16a34a;
+        }
+        
+        /* Key Achievements */
+        .key-achievements {
+            background: white;
+            padding: 1rem 1.25rem;
+            border-radius: 2px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .key-achievements h3 {
+            color: #1e3a8a;
+            font-size: 1.15rem;
+            margin: 0 0 0.85rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .achievement-item {
+            display: flex;
+            gap: 0.65rem;
+            padding: 0.85rem;
+            background: #f9fafb;
+            border-radius: 2px;
+            border-left: 3px solid #1e3a8a;
+            transition: all 0.3s ease;
+        }
+        
+        .achievement-item:hover {
+            background: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transform: translateX(3px);
+        }
+        
+        .achievement-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+        
+        .achievement-icon.success {
+            background: rgba(34, 197, 94, 0.15);
+            color: #16a34a;
+        }
+        
+        .achievement-icon.primary {
+            background: rgba(30, 58, 138, 0.15);
+            color: #1e3a8a;
+        }
+        
+        .achievement-icon.warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+        }
+        
+        .achievement-icon.info {
+            background: rgba(14, 165, 233, 0.15);
+            color: #0ea5e9;
+        }
+        
+        .achievement-content h4 {
+            font-size: 0.85rem;
+            color: #1f2937;
+            margin: 0 0 0.35rem 0;
+            font-weight: 700;
+        }
+        
+        .achievement-content p {
+            font-size: 0.7rem;
+            color: #6b7280;
+            margin: 0 0 0.5rem 0;
+            line-height: 1.4;
+        }
+        
+        .achievement-stat {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            border-radius: 2px;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+        
+        /* ROI Section */
+        .roi-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            padding: 1rem 1.25rem;
+            border-radius: 2px;
+            border: 2px solid #16a34a;
+        }
+        
+        .roi-section h3 {
+            color: #15803d;
+            font-size: 1.15rem;
+            margin: 0 0 0.85rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .roi-card {
+            background: white;
+            padding: 0.85rem 1rem;
+            border-radius: 2px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .roi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+        
+        .roi-card.highlight {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            color: white;
+            transform: scale(1.03);
+        }
+        
+        .roi-card.highlight:hover {
+            transform: scale(1.05) translateY(-3px);
+        }
+        
+        .roi-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+        
+        .roi-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            color: #1e3a8a;
+        }
+        
+        .roi-card.highlight .roi-value {
+            color: white;
+        }
+        
+        .roi-detail {
+            font-size: 0.65rem;
+            opacity: 0.7;
+        }
+        
+        .roi-card.highlight .roi-label,
+        .roi-card.highlight .roi-detail {
+            opacity: 0.95;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .channels-row {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .channels-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .gates-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .impact-main {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .impact-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .comparison-body {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .divider-arrow {
+                display: none;
+            }
+            
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .roi-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .analysis-card .card-content {
+                padding: 1rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .impact-summary {
+                padding: 1.5rem;
+            }
+            
+            .impact-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+            
+            .impact-text h3 {
+                font-size: 1.25rem;
+            }
+            
+            .stat-value {
+                font-size: 1.75rem;
+            }
+            
+            .comparison-cards {
+                gap: 1rem;
+            }
+            
+            .infra-comparison-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-water"></i>
+                    <h1>Sistem Monitoring Rawa Sebakung</h1>
+                </div>
+                <div class="status-section">
+                    <div class="connection-status online">
+                        <i class="fas fa-circle"></i>
+                        <span>Online</span>
+                    </div>
+                    <div class="last-update">
+                        <span id="lastUpdate">Last Update: 10:06:31</span>
+                    </div>
+                    <div class="user-info">
+                        <i class="fas fa-user"></i>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="infrastructure.html" class="nav-link">
+                        <i class="fas fa-tools"></i>
+                        <span>Infrastruktur</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="agriculture.html" class="nav-link">
+                        <i class="fas fa-seedling"></i>
+                        <span>Produktivitas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="calendar.html" class="nav-link">
+                        <i class="fas fa-calendar"></i>
+                        <span>Kalender</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Laporan</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div id="infrastructure-content"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2025 Sistem Monitoring Rawa Sebakung. All rights reserved.</p>
+                </div>
+                <div class="footer-right">
+                    <div class="performance-indicators">
+                        <span class="indicator"><i class="fas fa-chart-line"></i> 6 Efisiensi Investasi</span>
+                        <span class="indicator"><i class="fas fa-handshake"></i> 0 Pengentasan Kemiskinan</span>
+                        <span class="indicator"><i class="fas fa-trending-up"></i> 8 Pertumbuhan Ekonomi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/infrastructure.js"></script>
+    <script>
+        // Update last update time
+        function updateLastUpdate() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('id-ID');
+            document.getElementById('lastUpdate').textContent = `Last Update: ${timeString}`;
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Infrastructure page loading...');
+            updateLastUpdate();
+            setInterval(updateLastUpdate, 1000);
+            
+            // Load infrastructure content
+            if (typeof InfrastructurePageContent !== 'undefined') {
+                const contentElement = document.getElementById('infrastructure-content');
+                if (contentElement) {
+                    contentElement.innerHTML = InfrastructurePageContent.getHTML();
+                    console.log('Infrastructure content loaded successfully');
+                    
+                    // Initialize InfrastructureManager after DOM content is loaded
+                    setTimeout(() => {
+                        if (typeof initializeInfrastructureManager === 'function') {
+                            initializeInfrastructureManager();
+                            
+                            // Add some debugging info
+                            setTimeout(() => {
+                                console.log('=== Infrastructure Debug Info ===');
+                                if (window.InfrastructureManager) {
+                                    console.log('Manager initialized:', !!window.InfrastructureManager);
+                                    console.log('Data count:', window.InfrastructureManager.infrastructureData?.length || 0);
+                                    console.log('Filtered count:', window.InfrastructureManager.filteredData?.length || 0);
+                                    console.log('Current tab:', window.InfrastructureManager.currentTab);
+                                    
+                                    // Try to render table again if no data is showing
+                                    const tbody = document.getElementById('infrastructureTableBody');
+                                    if (tbody && tbody.innerHTML.trim() === '') {
+                                        console.log('Table is empty, forcing refresh...');
+                                        window.refreshInfrastructureData();
+                                    }
+                                }
+                                console.log('=== End Debug Info ===');
+                            }, 500);
+                        } else {
+                            console.error('initializeInfrastructureManager function not available');
+                        }
+                    }, 100);
+                } else {
+                    console.error('Infrastructure content element not found');
+                }
+            } else {
+                console.error('InfrastructurePageContent not defined');
+            }
+        });
+    </script>
+</body>
+</html>

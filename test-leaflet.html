@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Leaflet Map</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        
+        #test-map {
+            height: 500px;
+            width: 100%;
+            border: 2px solid #333;
+            margin: 20px 0;
+        }
+        
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <h1>🗺️ Test Leaflet Map</h1>
+    
+    <div class="status" id="status">
+        ⏳ Loading Leaflet...
+    </div>
+    
+    <div id="test-map"></div>
+    
+    <div class="status" id="debug">
+        Debug info akan muncul di sini...
+    </div>
+    
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        function updateStatus(message) {
+            document.getElementById('status').innerHTML = message;
+            console.log(message);
+        }
+        
+        function updateDebug(message) {
+            document.getElementById('debug').innerHTML += '<br>' + message;
+            console.log(message);
+        }
+        
+        // Wait for page to load
+        window.addEventListener('load', function() {
+            updateStatus('✅ Page loaded');
+            
+            // Check if Leaflet is available
+            if (typeof L === 'undefined') {
+                updateStatus('❌ Leaflet tidak tersedia!');
+                return;
+            }
+            
+            updateStatus('✅ Leaflet tersedia, membuat map...');
+            
+            try {
+                // Create map
+                const map = L.map('test-map').setView([-2.5, 111.0], 10);
+                updateDebug('✅ Map object created');
+                
+                // Add tile layer
+                const tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                });
+                
+                updateDebug('✅ Tile layer created');
+                
+                // Add to map
+                tileLayer.addTo(map);
+                updateDebug('✅ Tile layer added to map');
+                
+                // Add events to monitor tile loading
+                tileLayer.on('loading', function() {
+                    updateDebug('🔄 Tiles loading...');
+                });
+                
+                tileLayer.on('load', function() {
+                    updateDebug('✅ Tiles loaded successfully!');
+                    updateStatus('🎉 Map berhasil dimuat dengan tiles!');
+                });
+                
+                tileLayer.on('tileerror', function(e) {
+                    updateDebug('❌ Tile error: ' + e.error);
+                });
+                
+                // Add a marker for testing
+                const marker = L.marker([-2.5, 111.0]).addTo(map);
+                marker.bindPopup('<b>Test Location</b><br>Rawa Sebakung Area').openPopup();
+                updateDebug('✅ Marker added');
+                
+            } catch (error) {
+                updateStatus('❌ Error: ' + error.message);
+                updateDebug('❌ Full error: ' + error.stack);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Monitoring Rawa Sebakung</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          crossorigin="" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 50%, #f0f1f3 100%);
+            min-height: 100vh;
+        }
+
+        /* Ensure dashboard section is always visible */
+        #dashboard-section {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+        
+        /* Force full screen layout for Live Server */
+        html, body {
+            width: 100vw !important;
+            height: 100vh !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow-x: hidden !important;
+            box-sizing: border-box !important;
+        }
+        
+        .container {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+        }
+        
+        .dashboard-grid {
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        
+        /* Ultra-minimize all gaps and margins */
+        .main-content {
+            padding: 0.25rem 0 0 0 !important;
+            margin-bottom: 0 !important;
+        }
+        
+        .metrics-overview {
+            margin-bottom: 0.5rem !important;
+        }
+        
+        /* Ensure footer is tight to content - ENHANCED */
+        .footer {
+            margin-top: 0 !important;
+            padding-top: 0.5rem !important;
+        }
+        
+        /* Remove ALL gaps between content and footer */
+        .main-content,
+        .container,
+        .dashboard-grid,
+        .content-section,
+        #dashboard-section {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        
+        /* Remove all bottom margins from last sections */
+        .dashboard-grid {
+            margin-bottom: 0 !important;
+        }
+        
+        .left-column > section:last-child,
+        .center-column > section:last-child,
+        .right-column > section:last-child {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        
+        /* Remove gap from all columns */
+        .left-column,
+        .center-column,
+        .right-column {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        
+        /* Remove gap from all cards */
+        .dashboard-card:last-child {
+            margin-bottom: 0 !important;
+        }
+        
+        .dashboard-card {
+            margin-bottom: 0.75rem !important;
+        }
+        
+        /* Modern Map Navigation Tabs */
+        .modern-tabs {
+            display: flex !important;
+            gap: 0.3rem !important;
+            background: rgba(255, 255, 255, 0.1) !important;
+            padding: 0.25rem !important;
+            border-radius: 0.5rem !important;
+            backdrop-filter: blur(10px) !important;
+        }
+        
+        .modern-tabs .btn-toggle {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.4rem !important;
+            padding: 0.5rem 0.8rem !important;
+            border: none !important;
+            background: transparent !important;
+            color: rgba(30, 58, 138, 0.7) !important;
+            border-radius: 0.35rem !important;
+            font-size: 0.8rem !important;
+            font-weight: 500 !important;
+            transition: all 0.3s ease !important;
+            cursor: pointer !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+        
+        .modern-tabs .btn-toggle::before {
+            content: '' !important;
+            position: absolute !important;
+            top: 0 !important;
+            left: -100% !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
+            transition: left 0.5s ease !important;
+        }
+        
+        .modern-tabs .btn-toggle:hover::before {
+            left: 100% !important;
+        }
+        
+        .modern-tabs .btn-toggle:hover {
+            background: rgba(30, 58, 138, 0.1) !important;
+            color: #1e3a8a !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2) !important;
+        }
+        
+        .modern-tabs .btn-toggle.active {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.4) !important;
+            transform: translateY(-2px) !important;
+        }
+        
+        .modern-tabs .btn-toggle.active:hover {
+            background: linear-gradient(135deg, #1e40af, #3b82f6) !important;
+            transform: translateY(-2px) !important;
+        }
+        
+        .modern-tabs .btn-toggle i {
+            font-size: 0.9rem !important;
+            opacity: 0.8 !important;
+        }
+        
+        .modern-tabs .btn-toggle.active i {
+            opacity: 1 !important;
+        }
+        
+        /* Modern spacious cards */
+        .card-content {
+            padding: 0.75rem !important;
+        }
+        
+        .card-header {
+            padding: 0.6rem 0.75rem !important;
+        }
+        
+        /* Ultra-tight stylish grid */
+        .dashboard-grid {
+            grid-template-columns: 1fr 2fr 1fr !important;
+            gap: 0.5rem !important;
+        }
+        
+        .left-column,
+        .right-column {
+            gap: 0.5rem !important;
+        }
+        
+        .center-column {
+            gap: 0.5rem !important;
+        }
+        
+        .metrics-grid {
+            gap: 0.5rem !important;
+        }
+        
+        /* Compact metrics overview */
+        .metrics-overview {
+            margin-bottom: 0.5rem !important;
+        }
+        
+        /* Smaller metric cards */
+        .metric-card {
+            min-height: 50px !important;
+            padding: 0.4rem 0.6rem !important;
+        }
+        
+        .metric-icon {
+            width: 35px !important;
+            height: 35px !important;
+            font-size: 0.9rem !important;
+        }
+        
+        .metric-value {
+            font-size: 1.1rem !important;
+        }
+        
+        .metric-content h3 {
+            font-size: 0.65rem !important;
+            margin-bottom: 0.15rem !important;
+        }
+        
+        .metric-trend {
+            font-size: 0.6rem !important;
+            margin-top: 0.1rem !important;
+        }
+        
+        /* Tight stylish spacing */
+        .dashboard-card {
+            margin-bottom: 0.4rem !important;
+        }
+        
+        /* Compact container */
+        .container {
+            padding: 0 0.3rem !important;
+        }
+        
+        /* Reduce section spacing */
+        section {
+            margin-bottom: 0.3rem !important;
+        }
+        
+        /* Compact card headers */
+        .card-header h2 {
+            margin: 0 !important;
+            font-size: 1rem !important;
+        }
+        
+        /* Compact environmental grid */
+        .environmental-data {
+            display: grid !important;
+            grid-template-columns: 1fr !important;
+            gap: 0.4rem !important;
+        }
+        
+        /* Compact water quality layout */
+        .water-quality-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 0.4rem !important;
+        }
+        
+        /* Compact alerts */
+        .alert-item {
+            padding: 0.25rem 0.3rem !important;
+            margin-bottom: 0.2rem !important;
+        }
+        
+        .alert-item h4 {
+            font-size: 0.7rem !important;
+            margin-bottom: 0.1rem !important;
+        }
+        
+        .alert-item p {
+            font-size: 0.6rem !important;
+            margin: 0.05rem 0 !important;
+        }
+        
+        .alert-time {
+            font-size: 0.5rem !important;
+        }
+        
+        .alert-icon i {
+            font-size: 0.8rem !important;
+        }
+        
+        /* Compact tidal schedule */
+        .tide-item {
+            padding: 0.4rem !important;
+            margin-bottom: 0.25rem !important;
+        }
+        
+        /* Station cards ultra-compact */
+        .station-card {
+            padding: 0.2rem !important;
+            margin-bottom: 0.15rem !important;
+            min-height: auto !important;
+        }
+        
+        .station-header {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            margin-bottom: 0.1rem !important;
+        }
+        
+        .station-header h4 {
+            font-size: 0.65rem !important;
+            margin-bottom: 0 !important;
+            margin-right: 0.2rem !important;
+            font-weight: 600 !important;
+        }
+        
+        .rainfall-value {
+            font-size: 0.8rem !important;
+            margin: 0.05rem 0 !important;
+            font-weight: 700 !important;
+        }
+        
+        .time-info {
+            font-size: 0.5rem !important;
+            margin-top: 0.05rem !important;
+            opacity: 0.8 !important;
+        }
+        
+        /* Make weather stations section more compact */
+        .weather-stations {
+            gap: 0.1rem !important;
+        }
+        
+        /* Overall card content spacing */
+        .card-content {
+            padding: 0.6rem !important;
+        }
+        
+        .card-header h2 {
+            font-size: 0.9rem !important;
+            margin-bottom: 0.3rem !important;
+        }
+        
+        /* Unified Weather & Warnings Layout */
+        .weather-unified {
+            margin-bottom: 1.5rem !important;
+        }
+        
+        /* Left Column Weather Section - Add 20px height */
+        .left-column .weather-unified {
+            min-height: 706px !important;
+            max-height: 720px !important;
+        }
+        
+        .left-column .weather-unified .card-content {
+            max-height: 720px !important;
+            overflow-y: auto !important;
+        }
+        
+        /* Weather Headers Styling */
+        .weather-headers {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            margin-bottom: 0.5rem !important;
+            border-bottom: 2px solid rgba(30, 58, 138, 0.1) !important;
+            padding-bottom: 0.3rem !important;
+        }
+        
+        .header-monitoring,
+        .header-forecast {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.3rem !important;
+            padding: 0.2rem 0.4rem !important;
+            font-size: 0.65rem !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em !important;
+        }
+        
+        .header-monitoring {
+            color: #1e3a8a !important;
+            border-right: 3px solid rgba(30, 58, 138, 0.3) !important;
+            margin-right: 0.5rem !important;
+            padding-right: 0.5rem !important;
+        }
+        
+        .header-monitoring i {
+            color: #3b82f6 !important;
+            font-size: 0.7rem !important;
+        }
+        
+        .header-forecast {
+            color: #f97316 !important;
+            justify-content: flex-end !important;
+        }
+        
+        .header-forecast i {
+            color: #ea580c !important;
+            font-size: 0.7rem !important;
+        }
+        
+        /* Water Management Section Styling */
+        .water-management {
+            margin-bottom: 1.5rem !important;
+        }
+        
+        .water-management .card-header {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            width: 100% !important;
+            margin-bottom: 1rem !important;
+        }
+        
+        .water-management .card-header h2 {
+            margin: 0 !important;
+            flex: 1 !important;
+        }
+        
+        /* Water Headers Styling - Same as Weather */
+        .water-headers {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            margin-bottom: 0.5rem !important;
+            border-bottom: 2px solid rgba(30, 58, 138, 0.1) !important;
+            padding-bottom: 0.3rem !important;
+        }
+        
+        /* Unified Water Grid */
+        .unified-water-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.3rem !important;
+        }
+        
+        .unified-weather-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0 !important;
+        }
+        
+        /* Compact Water Management Section */
+        .right-column .weather-unified {
+            max-height: 350px !important;
+            overflow-y: auto !important;
+            margin-bottom: 0.05rem !important;
+        }
+        
+        .right-column .weather-unified .card-content {
+            padding: 0.4rem !important;
+        }
+        
+        .right-column .weather-unified .card-header {
+            padding: 0.4rem 0.6rem !important;
+        }
+        
+        .right-column .weather-unified .card-header h2 {
+            font-size: 1.0rem !important;
+            margin: 0 !important;
+        }
+        
+        /* Compact station items in right column */
+        .right-column .station-unified {
+            padding: 0.18rem 0.3rem !important;
+            min-height: auto !important;
+        }
+        
+        .right-column .station-info,
+        .right-column .warning-info {
+            padding: 0.15rem 0 !important;
+        }
+        
+        .right-column .station-name,
+        .right-column .warning-forecast-name {
+            font-size: 0.7rem !important;
+            margin-bottom: 0.1rem !important;
+            font-weight: 600 !important;
+        }
+        
+        .right-column .rainfall-value {
+            font-size: 0.95rem !important;
+            font-weight: 700 !important;
+        }
+        
+        .right-column .status-badge,
+        .right-column .warning-badge {
+            font-size: 0.55rem !important;
+            padding: 0.1rem 0.25rem !important;
+        }
+        
+        .right-column .time-info,
+        .right-column .warning-text,
+        .right-column .warning-time {
+            font-size: 0.6rem !important;
+            line-height: 1.2 !important;
+        }
+        
+        /* Extra compact for units in right column */
+        .right-column .rainfall-value span {
+            font-size: 0.7rem !important;
+        }
+        
+        .right-column .station-data {
+            gap: 0.15rem !important;
+        }
+        
+        .right-column .warning-forecast-header {
+            gap: 0.2rem !important;
+        }
+        
+        /* Compact headers in right column */
+        .right-column .weather-headers {
+            margin-bottom: 0.2rem !important;
+            padding-bottom: 0.15rem !important;
+        }
+        
+        .right-column .header-monitoring,
+        .right-column .header-forecast {
+            padding: 0.1rem 0.25rem !important;
+            font-size: 0.55rem !important;
+        }
+        
+        /* Custom scrollbar for water management section */
+        .right-column .weather-unified::-webkit-scrollbar {
+            width: 4px !important;
+        }
+        
+        .right-column .weather-unified::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1) !important;
+            border-radius: 2px !important;
+        }
+        
+        .right-column .weather-unified::-webkit-scrollbar-thumb {
+            background: rgba(30, 58, 138, 0.5) !important;
+            border-radius: 2px !important;
+        }
+        
+        .right-column .weather-unified::-webkit-scrollbar-thumb:hover {
+            background: rgba(30, 58, 138, 0.7) !important;
+        }
+        
+        /* Tidal Warning Badge Colors */
+        .warning-badge.extreme {
+            background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+            color: white !important;
+        }
+        
+        .warning-badge.combination {
+            background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+            color: white !important;
+        }
+        
+        .warning-badge.intrusion {
+            background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
+            color: white !important;
+        }
+        
+        .warning-badge.normal {
+            background: linear-gradient(135deg, #10b981, #059669) !important;
+            color: white !important;
+        }
+        
+        .station-unified {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            align-items: center !important;
+            padding: 0.3rem 0.4rem !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(10px) !important;
+            transition: all 0.2s ease !important;
+        }
+        
+        .station-unified:hover {
+            background: rgba(255, 255, 255, 0.95) !important;
+            transform: translateX(2px) !important;
+        }
+        
+        .station-unified:last-child {
+            border-bottom: none !important;
+        }
+        
+        /* Station Info Styling */
+        .station-info {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.1rem !important;
+            border-right: 2px solid rgba(30, 58, 138, 0.2) !important;
+            padding-right: 0.5rem !important;
+            margin-right: 0.5rem !important;
+            background: rgba(30, 58, 138, 0.02) !important;
+            padding: 0.3rem 0.5rem 0.3rem 0.3rem !important;
+            border-radius: 0.3rem 0 0 0.3rem !important;
+        }
+        
+        .station-name {
+            font-size: 0.7rem !important;
+            font-weight: 600 !important;
+            color: #374151 !important;
+            margin-bottom: 0.05rem !important;
+        }
+        
+        .station-data {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.3rem !important;
+        }
+        
+        .station-data .rainfall-value {
+            font-size: 0.8rem !important;
+            font-weight: 700 !important;
+            color: #1f2937 !important;
+        }
+        
+        .station-data .status-badge {
+            padding: 0.05rem 0.2rem !important;
+            font-size: 0.4rem !important;
+        }
+        
+        .station-info .time-info {
+            font-size: 0.45rem !important;
+            color: #6b7280 !important;
+            margin-top: 0.05rem !important;
+        }
+        
+        /* Warning Info Styling */
+        .warning-info {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.1rem !important;
+            background: rgba(249, 115, 22, 0.02) !important;
+            padding: 0.3rem !important;
+            border-radius: 0 0.3rem 0.3rem 0 !important;
+        }
+        
+        .warning-forecast-header {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            width: 100% !important;
+        }
+        
+        .warning-forecast-name {
+            font-size: 0.7rem !important;
+            font-weight: 600 !important;
+            color: #374151 !important;
+        }
+        
+        .warning-badge {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.15rem !important;
+            padding: 0.05rem 0.2rem !important;
+            border-radius: 0.2rem !important;
+            font-size: 0.45rem !important;
+            font-weight: 600 !important;
+            text-transform: none !important;
+            white-space: nowrap !important;
+        }
+        
+        .warning-badge.critical {
+            background: rgba(239, 68, 68, 0.15) !important;
+            color: #dc2626 !important;
+        }
+        
+        .warning-badge.warning {
+            background: rgba(234, 179, 8, 0.15) !important;
+            color: #ca8a04 !important;
+        }
+        
+        .warning-badge.danger {
+            background: rgba(239, 68, 68, 0.2) !important;
+            color: #dc2626 !important;
+        }
+        
+        .warning-badge.info {
+            background: rgba(59, 130, 246, 0.15) !important;
+            color: #2563eb !important;
+        }
+        
+        .warning-badge.safe {
+            background: rgba(34, 197, 94, 0.15) !important;
+            color: #16a34a !important;
+        }
+        
+        .warning-details {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-end !important;
+        }
+        
+        .warning-text {
+            font-size: 0.5rem !important;
+            font-weight: 500 !important;
+            color: #374151 !important;
+        }
+        
+        .warning-time {
+            font-size: 0.4rem !important;
+            color: #6b7280 !important;
+            margin-top: 0.05rem !important;
+        }
+        
+        /* Station Status Colors */
+        .station-unified.critical {
+            border-left: 3px solid #dc2626 !important;
+        }
+        
+        .station-unified.danger {
+            border-left: 3px solid #ea580c !important;
+        }
+        
+        .station-unified.warning {
+            border-left: 3px solid #ca8a04 !important;
+        }
+        
+        .station-unified.normal {
+            border-left: 3px solid #16a34a !important;
+        }
+        
+        /* Water Level & Gates Unified Styling */
+        .water-unified {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            align-items: center !important;
+            padding: 0.3rem 0.4rem !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(10px) !important;
+            transition: all 0.2s ease !important;
+        }
+        
+        .water-unified:hover {
+            background: rgba(255, 255, 255, 0.95) !important;
+            transform: translateX(2px) !important;
+        }
+        
+        .water-unified:last-child {
+            border-bottom: none !important;
+        }
+        
+        /* Water Level Info Styling */
+        .water-level-info {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.1rem !important;
+            border-right: 2px solid rgba(30, 58, 138, 0.2) !important;
+            padding-right: 0.5rem !important;
+            margin-right: 0.5rem !important;
+            background: rgba(30, 58, 138, 0.02) !important;
+            padding: 0.3rem 0.5rem 0.3rem 0.3rem !important;
+            border-radius: 0.3rem 0 0 0.3rem !important;
+        }
+        
+        .water-level-name {
+            font-size: 0.65rem !important;
+            font-weight: 600 !important;
+            color: #374151 !important;
+            margin-bottom: 0.05rem !important;
+        }
+        
+        .water-level-data {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.3rem !important;
+        }
+        
+        .water-level-data .level-value {
+            font-size: 0.8rem !important;
+            font-weight: 700 !important;
+            color: #1f2937 !important;
+        }
+        
+        .level-badge {
+            padding: 0.05rem 0.2rem !important;
+            font-size: 0.45rem !important;
+            font-weight: 600 !important;
+            border-radius: 0.2rem !important;
+            text-transform: none !important;
+            letter-spacing: 0.01em !important;
+            white-space: nowrap !important;
+        }
+        
+        .level-badge.very-high {
+            background: rgba(239, 68, 68, 0.2) !important;
+            color: #dc2626 !important;
+        }
+        
+        .level-badge.high {
+            background: rgba(234, 179, 8, 0.15) !important;
+            color: #ca8a04 !important;
+        }
+        
+        .level-badge.normal {
+            background: rgba(34, 197, 94, 0.15) !important;
+            color: #16a34a !important;
+        }
+        
+        .level-badge.low {
+            background: rgba(59, 130, 246, 0.15) !important;
+            color: #2563eb !important;
+        }
+        
+        .level-badge.warning {
+            background: rgba(234, 179, 8, 0.2) !important;
+            color: #ca8a04 !important;
+        }
+        
+        .level-badge.inactive {
+            background: rgba(156, 163, 175, 0.15) !important;
+            color: #6b7280 !important;
+        }
+        
+        /* Gate Control Info Styling */
+        .gate-control-info {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.1rem !important;
+            background: rgba(249, 115, 22, 0.02) !important;
+            padding: 0.3rem !important;
+            border-radius: 0 0.3rem 0.3rem 0 !important;
+        }
+        
+        .gate-control-header {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            width: 100% !important;
+        }
+        
+        .gate-name {
+            font-size: 0.7rem !important;
+            font-weight: 600 !important;
+            color: #374151 !important;
+        }
+        
+        .gate-badge {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.15rem !important;
+            padding: 0.05rem 0.2rem !important;
+            border-radius: 0.2rem !important;
+            font-size: 0.45rem !important;
+            font-weight: 600 !important;
+            text-transform: none !important;
+            white-space: nowrap !important;
+        }
+        
+        .gate-badge.open {
+            background: rgba(34, 197, 94, 0.15) !important;
+            color: #16a34a !important;
+        }
+        
+        .gate-badge.closed {
+            background: rgba(239, 68, 68, 0.15) !important;
+            color: #dc2626 !important;
+        }
+        
+        .gate-badge.maintenance {
+            background: rgba(234, 179, 8, 0.15) !important;
+            color: #ca8a04 !important;
+        }
+        
+        .gate-control-details {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.05rem !important;
+        }
+        
+        .gate-opening,
+        .flow-rate {
+            font-size: 0.5rem !important;
+            color: #6b7280 !important;
+        }
+        
+        /* Water Status Colors */
+        .water-unified.critical {
+            border-left: 3px solid #dc2626 !important;
+        }
+        
+        .water-unified.high {
+            border-left: 3px solid #ca8a04 !important;
+        }
+        
+        .water-unified.normal {
+            border-left: 3px solid #16a34a !important;
+        }
+        
+        .water-unified.low {
+            border-left: 3px solid #2563eb !important;
+        }
+        
+        .water-unified.warning {
+            border-left: 3px solid #ea580c !important;
+        }
+        
+        .water-unified.gate-only {
+            border-left: 3px solid #6b7280 !important;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .station-unified {
+                grid-template-columns: 1fr !important;
+                gap: 0.2rem !important;
+                padding: 0.4rem !important;
+            }
+            
+            .warning-info {
+                justify-content: flex-start !important;
+            }
+            
+            .warning-details {
+                align-items: flex-start !important;
+            }
+        }
+        
+        /* Rainfall intensity styling */
+        .rainfall-intensity {
+            font-size: 0.65rem !important;
+            font-weight: 600 !important;
+            margin: 0.1rem 0 !important;
+            padding: 0.1rem 0.3rem !important;
+            border-radius: 0.25rem !important;
+            text-align: center !important;
+        }
+        
+        .rainfall-intensity.light {
+            background: rgba(34, 197, 94, 0.2) !important;
+            color: #16a34a !important;
+        }
+        
+        .rainfall-intensity.moderate {
+            background: rgba(234, 179, 8, 0.2) !important;
+            color: #ca8a04 !important;
+        }
+        
+        .rainfall-intensity.heavy {
+            background: rgba(239, 68, 68, 0.2) !important;
+            color: #dc2626 !important;
+        }
+        
+        .rainfall-intensity.very-heavy {
+            background: rgba(147, 51, 234, 0.2) !important;
+            color: #9333ea !important;
+        }
+        
+        .rainfall-intensity.none {
+            background: rgba(156, 163, 175, 0.2) !important;
+            color: #6b7280 !important;
+        }
+        
+        /* Status badge styling for rainfall intensity - ultra compact */
+        .status-badge {
+            padding: 0.05rem 0.2rem !important;
+            font-size: 0.45rem !important;
+            font-weight: 600 !important;
+            border-radius: 0.2rem !important;
+            text-transform: none !important;
+            letter-spacing: 0.01em !important;
+            white-space: nowrap !important;
+        }
+        
+        .status-badge.none {
+            background: rgba(156, 163, 175, 0.15) !important;
+            color: #6b7280 !important;
+        }
+        
+        .status-badge.light {
+            background: rgba(34, 197, 94, 0.15) !important;
+            color: #16a34a !important;
+        }
+        
+        .status-badge.moderate {
+            background: rgba(234, 179, 8, 0.15) !important;
+            color: #ca8a04 !important;
+        }
+        
+        .status-badge.heavy {
+            background: rgba(239, 68, 68, 0.15) !important;
+            color: #dc2626 !important;
+        }
+        
+        .status-badge.very-heavy {
+            background: rgba(147, 51, 234, 0.15) !important;
+            color: #9333ea !important;
+        }
+        
+        /* Environmental items compact */
+        .env-item {
+            padding: 0.3rem !important;
+            gap: 0.4rem !important;
+        }
+        
+        /* Alert badges smaller */
+        .alert-badge {
+            padding: 0.1rem 0.25rem !important;
+            font-size: 0.5rem !important;
+        }
+        
+        /* Map Tab System Styles */
+        .map-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.4rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .map-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 0, 0, 0.4);
+            border-radius: 6px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .map-tab:hover {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border-color: rgba(0, 0, 0, 0.6);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        .map-tab.active {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(37, 99, 235, 0.9));
+            color: white;
+            border-color: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+            transform: translateY(-1px);
+        }
+        
+        /* Icon colors for tabs */
+        .map-tab i {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .map-tab:hover i {
+            color: white;
+        }
+        
+        .map-tab.active i {
+            color: white;
+        }
+        
+        /* Tab Content Styles */
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+
+        
+        /* Map Container untuk setiap tab */
+        .map-container {
+            height: 350px !important;
+            width: 100% !important;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f8f9fa;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        /* Leaflet Container Fix */
+        .map-container .leaflet-container {
+            height: 100% !important;
+            width: 100% !important;
+            border-radius: 8px;
+        }
+        
+        /* Leaflet Controls Styling */
+        .map-container .leaflet-control-zoom {
+            border: none !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .map-container .leaflet-control-zoom a {
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: #374151 !important;
+            border: none !important;
+        }
+        
+        .map-container .leaflet-control-zoom a:hover {
+            background: white !important;
+        }
+        
+        /* Map Card Optimization */
+        .map-card {
+            min-height: auto !important;
+            height: auto !important;
+        }
+        
+
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .map-container {
+                height: 280px !important;
+            }
+            
+            .map-tabs {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+            
+            .map-tab {
+                padding: 0.75rem;
+                justify-content: center;
+                font-size: 0.9rem;
+            }
+
+        }
+        
+        @media (max-width: 480px) {
+            .map-container {
+                height: 250px !important;
+            }
+            
+            .map-tab span {
+                display: none;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .map-container {
+                height: calc(460px + 0.5rem) !important;
+                max-height: calc(100vh - 270px + 0.5rem) !important;
+                min-height: calc(360px + 0.5rem) !important;
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .map-container {
+                height: calc(510px + 0.5rem) !important;
+                max-height: calc(100vh - 250px + 0.5rem) !important;
+                min-height: calc(410px + 0.5rem) !important;
+            }
+        }
+        
+        @media (min-width: 1400px) {
+            .map-container {
+                height: calc(560px + 0.5rem) !important;
+                max-height: calc(100vh - 230px + 0.5rem) !important;
+                min-height: calc(460px + 0.5rem) !important;
+            }
+        }
+        
+        /* Right Column Height Synchronization with Map */
+        .right-column {
+            display: flex !important;
+            flex-direction: column !important;
+            height: auto !important;
+            gap: 0.5rem !important;
+        }
+        
+        /* Water Management Sections Combined Height = Map Height */
+        /* Each section gets exactly half of map height */
+        .right-column .weather-unified {
+            flex: 1 !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        
+        .right-column .weather-unified:nth-child(1) {
+            height: calc(400px / 2 - 0.25rem) !important;
+            max-height: calc((100vh - 300px) / 2 - 0.25rem) !important;
+            min-height: calc(350px / 2 - 0.25rem) !important;
+        }
+        
+        .right-column .weather-unified:nth-child(2) {
+            height: calc(400px / 2 - 0.25rem) !important;
+            max-height: calc((100vh - 300px) / 2 - 0.25rem) !important;
+            min-height: calc(350px / 2 - 0.25rem) !important;
+        }
+        
+        /* Responsive Heights for Water Management Sections */
+        @media (max-width: 768px) {
+            .right-column .weather-unified:nth-child(1) {
+                height: calc(300px / 2 - 0.25rem) !important;
+                max-height: calc((100vh - 250px) / 2 - 0.25rem) !important;
+                min-height: calc(250px / 2 - 0.25rem) !important;
+            }
+            
+            .right-column .weather-unified:nth-child(2) {
+                height: calc(300px / 2 - 0.25rem) !important;
+                max-height: calc((100vh - 250px) / 2 - 0.25rem) !important;
+                min-height: calc(250px / 2 - 0.25rem) !important;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .right-column .weather-unified:nth-child(1) {
+                height: calc(450px / 2 - 0.25rem) !important;
+                max-height: calc((100vh - 280px) / 2 - 0.25rem) !important;
+                min-height: calc(350px / 2 - 0.25rem) !important;
+            }
+            
+            .right-column .weather-unified:nth-child(2) {
+                height: calc(450px / 2 - 0.25rem) !important;
+                max-height: calc((100vh - 280px) / 2 - 0.25rem) !important;
+                min-height: calc(350px / 2 - 0.25rem) !important;
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .right-column .weather-unified:nth-child(1) {
+                height: calc(500px / 2 - 0.25rem) !important;
+                max-height: calc((100vh - 260px) / 2 - 0.25rem) !important;
+                min-height: calc(400px / 2 - 0.25rem) !important;
+            }
+            
+            .right-column .weather-unified:nth-child(2) {
+                height: calc(500px / 2 - 0.25rem) !important;
+                max-height: calc((100vh - 260px) / 2 - 0.25rem) !important;
+                min-height: calc(400px / 2 - 0.25rem) !important;
+            }
+        }
+        
+        @media (min-width: 1400px) {
+            .right-column .weather-unified:nth-child(1) {
+                height: calc(550px / 2 - 0.25rem) !important;
+                max-height: calc((100vh - 240px) / 2 - 0.25rem) !important;
+                min-height: calc(450px / 2 - 0.25rem) !important;
+            }
+            
+            .right-column .weather-unified:nth-child(2) {
+                height: calc(550px / 2 - 0.25rem) !important;
+                max-height: calc((100vh - 240px) / 2 - 0.25rem) !important;
+                min-height: calc(450px / 2 - 0.25rem) !important;
+            }
+        }
+        
+        /* Optimize card content to fit within constrained heights */
+        .right-column .weather-unified .card-content {
+            overflow-y: auto !important;
+            height: calc(100% - 50px) !important;
+            padding: 0.3rem !important;
+        }
+        
+        .right-column .weather-unified .unified-weather-grid {
+            gap: 0.3rem !important;
+            height: 100% !important;
+            overflow-y: auto !important;
+        }
+        
+        /* Compact station items for better fit */
+        .right-column .station-unified {
+            min-height: auto !important;
+            margin-bottom: 0.3rem !important;
+        }
+        
+        /* Sharp Corners - Global Override */
+        .dashboard-card,
+        .card-header,
+        .card-content,
+        .metric-card,
+        .metric-icon,
+        .btn,
+        .btn-primary,
+        .btn-secondary,
+        .btn-icon,
+        .btn-toggle,
+        .modern-tabs,
+        .nav-item,
+        input,
+        select,
+        textarea,
+        .badge,
+        .status-badge,
+        .warning-badge,
+        .level-badge,
+        .gate-badge,
+        .rainfall-intensity,
+        .station-unified,
+        .station-info,
+        .warning-info,
+        .map-container,
+        .chart-container,
+        .progress-bar,
+        .quality-item,
+        .env-icon,
+        .overall-rating,
+        .component-item,
+        .soil-card,
+        .crop-sector,
+        .soil-status,
+        .growth-stage {
+            border-radius: 2px !important;
+        }
+        
+        /* Very Sharp Corners for Small Elements */
+        .badge,
+        .status-badge,
+        .warning-badge,
+        .level-badge,
+        .gate-badge {
+            border-radius: 1px !important;
+        }
+        
+        /* Icon containers stay slightly rounded */
+        .metric-icon,
+        .env-icon {
+            border-radius: 2px !important;
+        }
+        
+
+        
+        /* Enhanced Leaflet Controls Styling */
+        .leaflet-control-layers {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-radius: 6px !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .leaflet-control-layers-toggle {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-radius: 6px !important;
+            width: 34px !important;
+            height: 34px !important;
+        }
+        
+        .leaflet-control-zoom {
+            border-radius: 6px !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .leaflet-control-zoom a {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            color: #374151 !important;
+            border: none !important;
+            font-size: 14px !important;
+            line-height: 30px !important;
+            width: 32px !important;
+            height: 32px !important;
+        }
+        
+        .leaflet-control-zoom a:hover {
+            background: rgba(30, 58, 138, 0.1) !important;
+            color: #1e3a8a !important;
+        }
+        
+        .leaflet-control-scale-line {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px) !important;
+            border: 2px solid #374151 !important;
+            border-radius: 4px !important;
+            padding: 2px 5px !important;
+            font-size: 11px !important;
+            font-weight: 500 !important;
+        }
+        
+        .leaflet-control-coordinates {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-radius: 4px !important;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+            font-family: 'Inter', monospace !important;
+            font-weight: 500 !important;
+        }
+        
+        .leaflet-control-custom {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-radius: 6px !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .leaflet-control-custom a:hover {
+            background: rgba(30, 58, 138, 0.1) !important;
+            color: #1e3a8a !important;
+        }
+        
+        /* Leaflet Popup Enhancements */
+        .leaflet-popup-content-wrapper {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-radius: 8px !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .leaflet-popup-tip {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        /* Map container loading state */
+        .map-container.loading {
+            background: linear-gradient(45deg, #f8f9fa 25%, transparent 25%, transparent 75%, #f8f9fa 75%, #f8f9fa),
+                        linear-gradient(45deg, #f8f9fa 25%, transparent 25%, transparent 75%, #f8f9fa 75%, #f8f9fa) !important;
+            background-size: 20px 20px !important;
+            background-position: 0 0, 10px 10px !important;
+            animation: loading-animation 1s linear infinite !important;
+        }
+        
+        @keyframes loading-animation {
+            0% { background-position: 0 0, 10px 10px; }
+            100% { background-position: 20px 20px, 30px 30px; }
+        }
+        
+        /* FINAL GAP ELIMINATION - Remove ALL white space before footer */
+        main.main-content {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        
+        .content-section:last-child {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        
+        /* Force footer to stick to content */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        main {
+            flex: 1;
+        }
+        
+        .footer {
+            flex-shrink: 0;
+            margin-top: 0 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-water"></i>
+                    <h1>Sistem Monitoring Rawa Sebakung</h1>
+                </div>
+                <div class="status-section">
+                    <div class="connection-status online">
+                        <i class="fas fa-circle"></i>
+                        <span>Online</span>
+                    </div>
+                    <div class="last-update">
+                        <span id="lastUpdate">Last Update: 10:06:31</span>
+                    </div>
+                    <div class="user-info">
+                        <i class="fas fa-user"></i>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="infrastructure.html" class="nav-link">
+                        <i class="fas fa-tools"></i>
+                        <span>Infrastruktur</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="agriculture.html" class="nav-link">
+                        <i class="fas fa-seedling"></i>
+                        <span>Produktivitas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="calendar.html" class="nav-link">
+                        <i class="fas fa-calendar"></i>
+                        <span>Kalender</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Laporan</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section">
+            
+            <!-- Key Metrics Section -->
+            <section class="metrics-overview">
+                <div class="metrics-grid">
+                    <div class="metric-card primary">
+                        <div class="metric-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3>Fase Tumbuh Rata-rata</h3>
+                            <div class="metric-value">0.66</div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+5.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="metric-card success">
+                        <div class="metric-icon">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3>Luas Tanam</h3>
+                            <div class="metric-value">292 <span class="unit">Ha</span></div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+12.8%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="metric-card warning">
+                        <div class="metric-icon">
+                            <i class="fas fa-weight-hanging"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3>Produktivitas</h3>
+                            <div class="metric-value">5.0 <span class="unit">Ton/Ha</span></div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+8.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="metric-card info">
+                        <div class="metric-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3>Efisiensi Air</h3>
+                            <div class="metric-value">92<span class="unit">%</span></div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+15.3%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- Left Column -->
+                <div class="left-column">
+                    
+                    <!-- Weather Monitoring & Warnings - Unified -->
+                    <section class="dashboard-card weather-unified">
+                        <div class="card-header">
+                            <h2><i class="fas fa-cloud-rain"></i> Monitoring Curah Hujan & Warning System</h2>
+                            <div class="card-actions">
+                                <button class="btn-icon" onclick="refreshWeatherData()">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <!-- Header for data categories -->
+                            <div class="weather-headers">
+                                <div class="header-monitoring">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Data Monitoring (24 Jam)</span>
+                                </div>
+                                <div class="header-forecast">
+                                    <i class="fas fa-crystal-ball"></i>
+                                    <span>Weather Forecast</span>
+                                </div>
+                            </div>
+                            
+                            <div class="unified-weather-grid">
+                                <!-- Pos Curah Hujan Gunung Intan -->
+                                <div class="station-unified critical">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Curah Hujan Gunung Intan</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">25.8 <span>mm</span></div>
+                                            <div class="status-badge heavy">Hujan Lebat</div>
+                                        </div>
+                                        <div class="time-info">24 Jam Terakhir</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Forecast Gunung Intan</div>
+                                            <div class="warning-badge critical">
+                                                <i class="fas fa-bolt"></i>
+                                                KRITIK
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Prediksi Hujan Sangat Lebat</div>
+                                            <div class="warning-time">Dalam 2-4 jam</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Pos Curah Hujan Maruat -->
+                                <div class="station-unified warning">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Curah Hujan Maruat</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">5.4 <span>mm</span></div>
+                                            <div class="status-badge light">Hujan Ringan</div>
+                                        </div>
+                                        <div class="time-info">24 Jam Terakhir</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Forecast Maruat</div>
+                                            <div class="warning-badge warning">
+                                                <i class="fas fa-cloud-rain"></i>
+                                                WASPADA
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Forecast Hujan Sedang</div>
+                                            <div class="warning-time">6-8 jam kedepan</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Pos Curah Hujan Dewi Sri -->
+                                <div class="station-unified danger">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Curah Hujan Dewi Sri</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">12.9 <span>mm</span></div>
+                                            <div class="status-badge moderate">Hujan Sedang</div>
+                                        </div>
+                                        <div class="time-info">24 Jam Terakhir</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Forecast Dewi Sri</div>
+                                            <div class="warning-badge danger">
+                                                <i class="fas fa-cloud-bolt"></i>
+                                                BAHAYA
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Prediksi Hujan + Petir</div>
+                                            <div class="warning-time">1-3 jam kedepan</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Pos Curah Hujan Sebakung Jaya -->
+                                <div class="station-unified normal">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Curah Hujan Sebakung Jaya</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">11.4 <span>mm</span></div>
+                                            <div class="status-badge moderate">Hujan Sedang</div>
+                                        </div>
+                                        <div class="time-info">24 Jam Terakhir</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Forecast Sebakung Jaya</div>
+                                            <div class="warning-badge info">
+                                                <i class="fas fa-eye"></i>
+                                                PANTAU
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Forecast Kondisi Stabil</div>
+                                            <div class="warning-time">12 jam kedepan</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Pos Curah Hujan Gunung Makmur -->
+                                <div class="station-unified normal">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Curah Hujan Gunung Makmur</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">0.0 <span>mm</span></div>
+                                            <div class="status-badge none">Tidak Hujan</div>
+                                        </div>
+                                        <div class="time-info">24 Jam Terakhir</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Forecast Gunung Makmur</div>
+                                            <div class="warning-badge safe">
+                                                <i class="fas fa-sun"></i>
+                                                CERAH
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Prediksi Cuaca Cerah</div>
+                                            <div class="warning-time">24 jam kedepan</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Pos Curah Hujan Long Kali -->
+                                <div class="station-unified warning">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Curah Hujan Long Kali</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">8.3 <span>mm</span></div>
+                                            <div class="status-badge moderate">Hujan Sedang</div>
+                                        </div>
+                                        <div class="time-info">24 Jam Terakhir</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Forecast Long Kali</div>
+                                            <div class="warning-badge warning">
+                                                <i class="fas fa-cloud-showers-heavy"></i>
+                                                WASPADA
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Forecast Hujan Lebat</div>
+                                            <div class="warning-time">4-6 jam kedepan</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Center Column -->
+                <div class="center-column">
+                    
+                    <!-- Map Section dengan 3 Tab Terpisah -->
+                    <section class="dashboard-card map-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-map"></i> Sistem Peta Monitoring Rawa Sebakung</h2>
+                            <div class="card-actions">
+                                <div class="map-tabs">
+                                    <button class="map-tab active" data-tab="irrigation">
+                                        <i class="fas fa-water"></i>
+                                        <span>Irigasi</span>
+                                    </button>
+                                    <button class="map-tab" data-tab="ndvi">
+                                        <i class="fas fa-seedling"></i>
+                                        <span>Fase Tumbuh</span>
+                                    </button>
+                                    <button class="map-tab" data-tab="network">
+                                        <i class="fas fa-network-wired"></i>
+                                        <span>Jaringan</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <!-- Tab Content untuk Irigasi -->
+                            <div class="tab-content active" id="irrigation-tab">
+                                <div id="irrigation-map" class="map-container"></div>
+                            </div>
+                            
+                            <!-- Tab Content untuk Fase Tumbuh -->
+                            <div class="tab-content" id="ndvi-tab">
+                                <div id="ndvi-map" class="map-container"></div>
+                            </div>
+                            
+                            <!-- Tab Content untuk Jaringan -->
+                            <div class="tab-content" id="network-tab">
+                                <div id="network-map" class="map-container"></div>
+                            </div>
+
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column -->
+                <div class="right-column">
+                    
+                    <!-- Water Level & Gates - Unified -->
+                    <section class="dashboard-card weather-unified">
+                        <div class="card-header">
+                            <h2><i class="fas fa-water"></i> Monitoring TMA & Kontrol Pintu Air</h2>
+                            <div class="card-actions">
+                                <button class="btn-icon" onclick="refreshWaterData()">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <!-- Header for water categories -->
+                            <div class="weather-headers">
+                                <div class="header-monitoring">
+                                    <i class="fas fa-ruler-vertical"></i>
+                                    <span>Pos Duga Air</span>
+                                </div>
+                                <div class="header-forecast">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>Pintu Air</span>
+                                </div>
+                            </div>
+                            
+                            <div class="unified-weather-grid">
+                                <!-- Water Level 1 & Gate 1 -->
+                                <div class="station-unified critical">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Duga Air Muara Telake</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">156 <span>cm</span></div>
+                                            <div class="status-badge very-high">Sangat Tinggi</div>
+                                        </div>
+                                        <div class="time-info">Real-time</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Pintu Air C3</div>
+                                            <div class="warning-badge open">
+                                                <i class="fas fa-unlock"></i>
+                                                TERBUKA
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Bukaan: 71%</div>
+                                            <div class="warning-time">Debit Masuk: 18.2 m³/s | Keluar: 8.7 m³/s</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Water Level 2 & Gate 2 -->
+                                <div class="station-unified high">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Duga Air Sebakung Hulu</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">145 <span>cm</span></div>
+                                            <div class="status-badge high">Tinggi</div>
+                                        </div>
+                                        <div class="time-info">Real-time</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Pintu Air D4</div>
+                                            <div class="warning-badge open">
+                                                <i class="fas fa-unlock"></i>
+                                                TERBUKA
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Bukaan: 60%</div>
+                                            <div class="warning-time">Debit Masuk: 12.4 m³/s | Keluar: 6.4 m³/s</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Water Level 3 & Gate 3 -->
+                                <div class="station-unified normal">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Duga Air Sebakung Tengah</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">126 <span>cm</span></div>
+                                            <div class="status-badge normal">Normal</div>
+                                        </div>
+                                        <div class="time-info">Real-time</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Pintu Air A1</div>
+                                            <div class="warning-badge open">
+                                                <i class="fas fa-unlock"></i>
+                                                TERBUKA
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Bukaan: 48%</div>
+                                            <div class="warning-time">Debit Masuk: 9.1 m³/s | Keluar: 4.3 m³/s</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Water Level 4 & Gate 4 -->
+                                <div class="station-unified low">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Duga Air Sumber Sari</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">113 <span>cm</span></div>
+                                            <div class="status-badge low">Rendah</div>
+                                        </div>
+                                        <div class="time-info">Real-time</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Pintu Air B2</div>
+                                            <div class="warning-badge closed">
+                                                <i class="fas fa-lock"></i>
+                                                TERTUTUP
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Bukaan: 0%</div>
+                                            <div class="warning-time">Debit Masuk: 0.0 m³/s | Keluar: 0.0 m³/s</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Water Level 5 & Gate 5 -->
+                                <div class="station-unified normal">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Duga Air Sungai Telake</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">132 <span>cm</span></div>
+                                            <div class="status-badge normal">Normal</div>
+                                        </div>
+                                        <div class="time-info">Real-time</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Pintu Air E5</div>
+                                            <div class="warning-badge open">
+                                                <i class="fas fa-unlock"></i>
+                                                TERBUKA
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Bukaan: 55%</div>
+                                            <div class="warning-time">Debit Masuk: 8.9 m³/s | Keluar: 5.9 m³/s</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Water Level 6 & Gate 6 -->
+                                <div class="station-unified warning">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Duga Air Anak Sebakung Barat</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">98 <span>cm</span></div>
+                                            <div class="status-badge warning">Maintenance</div>
+                                        </div>
+                                        <div class="time-info">Real-time</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Pintu Air F6</div>
+                                            <div class="warning-badge maintenance">
+                                                <i class="fas fa-tools"></i>
+                                                MAINTENANCE
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Manual Mode</div>
+                                            <div class="warning-time">Debit Masuk: - | Keluar: - (Service)</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Water Level 7 & Gate 7 -->
+                                <div class="station-unified high">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Duga Air Saluran Babulu</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">142 <span>cm</span></div>
+                                            <div class="status-badge high">Tinggi</div>
+                                        </div>
+                                        <div class="time-info">Real-time</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Pintu Air G7</div>
+                                            <div class="warning-badge open">
+                                                <i class="fas fa-unlock"></i>
+                                                TERBUKA
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Bukaan: 75%</div>
+                                            <div class="warning-time">Debit Masuk: 14.2 m³/s | Keluar: 8.4 m³/s</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="station-unified normal">
+                                    <div class="station-info">
+                                        <div class="station-name">Pos Duga Air Intake Sebakung</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">125 <span>cm</span></div>
+                                            <div class="status-badge normal">Normal</div>
+                                        </div>
+                                        <div class="time-info">Real-time</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Pintu Air H8</div>
+                                            <div class="warning-badge open">
+                                                <i class="fas fa-unlock"></i>
+                                                TERBUKA
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Bukaan: 40%</div>
+                                            <div class="warning-time">Debit Masuk: 5.8 m³/s | Keluar: 3.4 m³/s</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tidal Data & Warnings - Unified -->
+                    <section class="dashboard-card weather-unified">
+                        <div class="card-header">
+                            <h2><i class="fas fa-waves"></i> Data Pasang Surut & Warning System</h2>
+                            <div class="card-actions">
+                                <button class="btn-icon" onclick="refreshTidalData()">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <!-- Header for tidal categories -->
+                            <div class="weather-headers">
+                                <div class="header-monitoring">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Data Pasang Surut</span>
+                                </div>
+                                <div class="header-forecast">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Warning & Alert</span>
+                                </div>
+                            </div>
+                            
+                            <div class="unified-weather-grid">
+                                <!-- Current Tide Status -->
+                                <div class="station-unified normal">
+                                    <div class="station-info">
+                                        <div class="station-name">Status Pasang Surut Saat Ini</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">2.9 <span>m</span></div>
+                                            <div class="status-badge high">Pasang</div>
+                                        </div>
+                                        <div class="time-info">Naik 0.3 m/jam</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Pasang Ekstrem</div>
+                                            <div class="warning-badge extreme">
+                                                <i class="fas fa-exclamation"></i>
+                                                EKSTREM
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">05:20 - 3.1m (Besok)</div>
+                                            <div class="warning-time">10 jam lagi</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tide Schedule 1 -->
+                                <div class="station-unified low">
+                                    <div class="station-info">
+                                        <div class="station-name">00:15 - Surut Rendah</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">0.3 <span>m</span></div>
+                                            <div class="status-badge low">Surut</div>
+                                        </div>
+                                        <div class="time-info">Malam ini</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Pasang Tinggi</div>
+                                            <div class="warning-badge warning">
+                                                <i class="fas fa-arrow-up"></i>
+                                                WASPADA
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">18:30 - 2.9m</div>
+                                            <div class="warning-time">1 jam lagi</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tide Schedule 2 -->
+                                <div class="station-unified high">
+                                    <div class="station-info">
+                                        <div class="station-name">06:15 - Pasang Tinggi</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">2.8 <span>m</span></div>
+                                            <div class="status-badge high">Pasang</div>
+                                        </div>
+                                        <div class="time-info">Besok pagi</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Kombinasi Hujan + Pasang</div>
+                                            <div class="warning-badge combination">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                                KOMBINASI
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Risk banjir tinggi</div>
+                                            <div class="warning-time">2 jam lagi</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tide Schedule 3 -->
+                                <div class="station-unified low">
+                                    <div class="station-info">
+                                        <div class="station-name">12:45 - Surut Rendah</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">0.4 <span>m</span></div>
+                                            <div class="status-badge low">Surut</div>
+                                        </div>
+                                        <div class="time-info">Besok siang</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Air Laut Masuk</div>
+                                            <div class="warning-badge intrusion">
+                                                <i class="fas fa-tint"></i>
+                                                INTRUSI
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Intrusi salinitas tinggi</div>
+                                            <div class="warning-time">Berlangsung sekarang</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tide Schedule 4 -->
+                                <div class="station-unified high">
+                                    <div class="station-info">
+                                        <div class="station-name">18:30 - Pasang Tinggi</div>
+                                        <div class="station-data">
+                                            <div class="rainfall-value">2.9 <span>m</span></div>
+                                            <div class="status-badge high">Pasang</div>
+                                        </div>
+                                        <div class="time-info">Besok sore</div>
+                                    </div>
+                                    <div class="warning-info">
+                                        <div class="warning-forecast-header">
+                                            <div class="warning-forecast-name">Surut Normal</div>
+                                            <div class="warning-badge normal">
+                                                <i class="fas fa-arrow-down"></i>
+                                                NORMAL
+                                            </div>
+                                        </div>
+                                        <div class="warning-details">
+                                            <div class="warning-text">Kondisi aman</div>
+                                            <div class="warning-time">Malam nanti</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Legacy tidal sections to be removed -->
+                    <div style="display: none;">
+                        <div class="tidal-current">
+                                <div class="current-tide">
+                                    <div class="tide-value">2.9 m</div>
+                                    <div class="tide-status">Pasang</div>
+                                    <div class="tide-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>Naik 0.3 m/jam</span>
+                                    </div>
+                                </div>
+                                <div class="tide-prediction">
+                                    <h4>Prediksi 48 Jam</h4>
+                                    <div class="mini-forecast">
+                                        <div class="forecast-item">
+                                            <span class="time">Besok 06:00</span>
+                                            <span class="height high">3.1 m</span>
+                                        </div>
+                                        <div class="forecast-item">
+                                            <span class="time">Besok 12:00</span>
+                                            <span class="height low">0.2 m</span>
+                                        </div>
+                                        <div class="forecast-item">
+                                            <span class="time">Besok 18:00</span>
+                                            <span class="height high">2.9 m</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tidal-schedule">
+                                <div class="tide-item high">
+                                    <div class="tide-time">00:15</div>
+                                    <div class="tide-info">
+                                        <span class="tide-type">Surut Rendah</span>
+                                        <span class="tide-height">0.3 m</span>
+                                    </div>
+                                </div>
+                                <div class="tide-item low">
+                                    <div class="tide-time">06:15</div>
+                                    <div class="tide-info">
+                                        <span class="tide-type">Pasang Tinggi</span>
+                                        <span class="tide-height">2.8 m</span>
+                                    </div>
+                                </div>
+                                <div class="tide-item high">
+                                    <div class="tide-time">12:45</div>
+                                    <div class="tide-info">
+                                        <span class="tide-type">Surut Rendah</span>
+                                        <span class="tide-height">0.4 m</span>
+                                    </div>
+                                </div>
+                                <div class="tide-item low">
+                                    <div class="tide-time">18:30</div>
+                                    <div class="tide-info">
+                                        <span class="tide-type">Pasang Tinggi</span>
+                                        <span class="tide-height">2.9 m</span>
+                                    </div>
+                                </div>
+                                <div class="tide-item high future">
+                                    <div class="tide-time">23:55</div>
+                                    <div class="tide-info">
+                                        <span class="tide-type">Surut Rendah</span>
+                                        <span class="tide-height">0.2 m</span>
+                                    </div>
+                                </div>
+                                <div class="tide-item low future">
+                                    <div class="tide-time">05:20</div>
+                                    <div class="tide-info">
+                                        <span class="tide-type">Pasang Tinggi</span>
+                                        <span class="tide-height">3.1 m</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tidal-chart">
+                                <canvas id="tidalChart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2025 Sistem Monitoring Rawa Sebakung. All rights reserved.</p>
+                </div>
+                <div class="footer-right">
+                    <div class="performance-indicators">
+                        <span class="indicator"><i class="fas fa-chart-line"></i> 6 Efisiensi Investasi</span>
+                        <span class="indicator"><i class="fas fa-handshake"></i> 0 Pengentasan Kemiskinan</span>
+                        <span class="indicator"><i class="fas fa-trending-up"></i> 8 Pertumbuhan Ekonomi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts - Leaflet 1.9.4 (Latest Stable) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+            crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- QGIS Data Scripts - Load Key Irrigation Data -->
+    <script src="data/Saluran_12.js"></script>
+    <script src="data/Saluran_13.js"></script>
+    <script src="data/Saluran_14.js"></script>
+    <script src="data/Saluran_15.js"></script>
+    <script src="data/Saluran_16.js"></script>
+    <script src="data/Saluran_17.js"></script>
+    <script src="data/Saluran_18.js"></script>
+    <script src="data/Saluran_19.js"></script>
+    <script src="data/Saluran_20.js"></script>
+    <script src="data/Saluran_21.js"></script>
+    <script src="data/Saluran_22.js"></script>
+    <script src="data/SaluranPrimer_23.js"></script>
+    
+    <!-- Area Data Scripts -->
+    <script src="data/GunungIntan_0.js"></script>
+    <script src="data/GunungMakmur_1.js"></script>
+    <script src="data/GunungMulia_2.js"></script>
+    <script src="data/Maruat_3.js"></script>
+    <script src="data/Petiku_4.js"></script>
+    <script src="data/RawaMulia_5.js"></script>
+    <script src="data/SebakungJaya_6.js"></script>
+    <script src="data/SebakungKampung_7.js"></script>
+    <script src="data/SebakungMakmur_8.js"></script>
+    <script src="data/Sebakungtaka_9.js"></script>
+    <script src="data/SriRaharja_10.js"></script>
+    <script src="data/SumberSari_11.js"></script>
+    
+    <!-- Extended Area Data Scripts - Kelompok Tani -->
+    <script src="data/DewiSri_24.js"></script>
+    <script src="data/Gentongtirto_25.js"></script>
+    <script src="data/IhsanMandiri_26.js"></script>
+    <script src="data/JayaSentosa_27.js"></script>
+    <script src="data/KaryaTani_28.js"></script>
+    <script src="data/MakmurLestari_29.js"></script>
+    <script src="data/MakmurSentosa_30.js"></script>
+    <script src="data/MaruatSejahtera_31.js"></script>
+    <script src="data/SidoMakmur_32.js"></script>
+    <script src="data/SumberMakmur_33.js"></script>
+    <script src="data/SumberRejenki_34.js"></script>
+    <script src="data/SumberToyo_35.js"></script>
+    <script src="data/TelakeMakmur_36.js"></script>
+    <script src="data/TirtaMulya_37.js"></script>
+    <script src="data/TirtaRaharja_38.js"></script>
+    <script src="data/TirtoKencono_39.js"></script>
+    <script src="data/Tirtolestari_40.js"></script>
+    <script src="data/TirtoMulyoGM_41.js"></script>
+    <script src="data/TirtoMulyoSJ_42.js"></script>
+    <script src="data/TirtoSari_43.js"></script>
+    <script src="data/WonoTirto_44.js"></script>
+    
+    <!-- Additional Area Data Scripts -->
+    <script src="data/GIntan_45.js"></script>
+    <script src="data/Gmakmur_46.js"></script>
+    <script src="data/GMulia_47.js"></script>
+    <script src="data/Maruat_48.js"></script>
+    <script src="data/Petiku_49.js"></script>
+    <script src="data/Sebakung1_50.js"></script>
+    <script src="data/Sebakung2_51.js"></script>
+    <script src="data/Sebakung3_52.js"></script>
+    <script src="data/Sebakung4_53.js"></script>
+    <script src="data/Sebakung5_54.js"></script>
+    <script src="data/SebakungJaya_55.js"></script>
+    <script src="data/SebakungKampung_56.js"></script>
+    
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/multi-maps.js"></script>
+    <script src="assets/js/infrastructure.js"></script>
+    <script src="assets/js/agriculture.js"></script>
+    <script src="assets/js/calendar.js"></script>
+    <script src="assets/js/reports.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/map-test.js"></script>
+    <script src="assets/js/map-debug.js"></script>
+    <script src="assets/js/tile-debug.js"></script>
+    <script src="assets/js/data-verification.js"></script>
+    <script src="assets/js/network-verification.js"></script>
+    <script src="assets/js/ndvi-verification.js"></script>
+    <script src="point-popup-helper.js"></script>
+</body>
+</html>
